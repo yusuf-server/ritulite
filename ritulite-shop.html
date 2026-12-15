@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shop All Rituals (37 SKUs) — Ritulite Functional Coffee &amp; Superfoods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #243E31;
+      --forest-deep: #182B22;
+      --forest-soft: #E6EFEA;
+      --terracotta: #C47341;
+      --terracotta-deep: #A65828;
+      --terracotta-soft: #FCEEE5;
+      --teal: #276670;
+      --teal-soft: #E3EFF1;
+      --charcoal: #1A1918;
+      --cream: #FAF7F2;
+      --sand: #F1ECE3;
+      --sand-dark: #E4DDD0;
+      --border: rgba(26, 25, 24, 0.11);
+      --muted: #5F5B53;
+      --white: #FFFFFF;
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --shadow-float: 0 22px 50px -12px rgba(24, 43, 34, 0.14);
+      --shadow-card: 0 10px 30px -10px rgba(26, 25, 24, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    a { color: inherit; text-decoration: none; }
+    button, select, input { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+
+    /* Top Ribbon & Pill Header */
+    .top-ribbon {
+      background: var(--forest-deep);
+      color: #F4EFE6;
+      font-size: 11.5px;
+      letter-spacing: 0.6px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .top-ribbon span { color: #F5C396; font-weight: 700; }
+
+    .header-shell {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .pill-nav {
+      pointer-events: auto;
+      max-width: 1320px;
+      margin: 0 auto;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(26, 25, 24, 0.1);
+      border-radius: 999px;
+      padding: 10px 14px 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(26, 25, 24, 0.06);
+    }
+    .brand-lockup { display: flex; align-items: baseline; gap: 10px; }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--forest);
+      line-height: 1;
+    }
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13.5px; font-weight: 600; }
+    .nav-links a { padding: 4px 0; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.current { color: var(--terracotta); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.22s var(--ease-spring), background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-forest { background: var(--forest); color: #fff; }
+    .btn-forest:hover { background: var(--forest-deep); }
+    .btn-terra { background: var(--terracotta); color: #fff; }
+    .btn-terra:hover { background: var(--terracotta-deep); }
+    .btn-ghost { background: var(--white); border: 1px solid var(--border); color: var(--charcoal); }
+    .btn-ghost:hover { background: var(--sand); }
+
+    .circle-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+    .bag-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    /* Collection Header Banner */
+    .shop-hero {
+      max-width: 1320px;
+      margin: 26px auto 0;
+      padding: 0 24px;
+    }
+    .shop-banner {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+      color: var(--cream);
+      border-radius: 28px;
+      padding: 40px 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .shop-banner::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 115, 65, 0.25) 0%, transparent 70%);
+      right: -60px;
+      bottom: -80px;
+    }
+    .breadcrumb {
+      font-size: 12px;
+      color: #C9C3B8;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .shop-banner h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4.5vw, 54px);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+    .shop-banner p { font-size: 14.5px; color: #DCD6CA; max-width: 580px; }
+    .banner-perks {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+      z-index: 2;
+    }
+    .banner-perks strong { color: #F5C396; }
+
+    /* Main Shop Layout: Sidebar Filters + Product Grid */
+    .shop-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Desktop Filter Sidebar */
+    .filter-sidebar {
+      position: sticky;
+      top: 88px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: 22px;
+    }
+    .filter-group h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .filter-list { display: grid; gap: 6px; }
+    .filter-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+      text-align: left;
+      transition: 0.15s;
+    }
+    .filter-option:hover { background: var(--cream); }
+    .filter-option.active { background: var(--forest); color: #fff; }
+    .filter-option span.cnt {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.06);
+    }
+    .filter-option.active span.cnt { background: rgba(255,255,255,0.2); }
+
+    .benefit-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .b-tag {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      transition: 0.15s;
+    }
+    .b-tag.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+
+    /* Toolbar Above Grid */
+    .shop-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 18px;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-width: 240px;
+    }
+    .search-box input {
+      border: none;
+      background: none;
+      outline: none;
+      font-size: 13px;
+      width: 100%;
+      color: var(--charcoal);
+    }
+    .toolbar-right { display: flex; align-items: center; gap: 10px; }
+    .sort-select {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .mobile-filter-trigger { display: none; }
+
+    /* Product Cards Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .sku-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s var(--ease-expo), box-shadow 0.3s;
+    }
+    .sku-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-float); }
+    .sku-art {
+      height: 200px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      cursor: pointer;
+    }
+    .sku-art svg { transition: transform 0.35s var(--ease-spring); }
+    .sku-card:hover .sku-art svg { transform: scale(1.06) rotate(-2deg); }
+    .pill-tl {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      background: rgba(255,255,255,0.92);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .pill-tr {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      background: var(--charcoal);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .sku-body { padding: 18px 20px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .sku-title-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
+      transition: color 0.15s;
+    }
+    .sku-title-link:hover { color: var(--terracotta); }
+    .sku-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .sku-desc { font-size: 12.5px; color: #444039; line-height: 1.5; }
+    .variant-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .v-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      transition: 0.15s;
+    }
+    .v-pill.selected { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .sku-foot { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 9px; }
+    .sub-strip {
+      font-size: 11.5px;
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .atc-btn {
+      min-height: 42px;
+      border-radius: 999px;
+      background: var(--charcoal);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .atc-btn:hover { background: var(--terracotta); }
+    .pdp-link-btn {
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pdp-link-btn:hover { border-color: var(--forest); background: var(--sand); }
+
+    /* Footer */
+    footer {
+      background: var(--charcoal);
+      color: #D8D2C7;
+      padding: 56px 24px 36px;
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      font-size: 13.5px;
+    }
+    footer h4 { color: #fff; margin-bottom: 12px; font-size: 14px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+
+    /* Overlays (Cart & Mobile Filter Drawer) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 18, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 95;
+    }
+    .overlay.open { display: flex; }
+    .overlay.right { justify-content: flex-end; }
+    .overlay.bottom { align-items: flex-end; }
+
+    .bag-drawer {
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      background: var(--cream);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mobile-filter-sheet {
+      width: 100%;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border-radius: 26px 26px 0 0;
+      padding: 24px 20px 32px;
+      display: grid;
+      gap: 20px;
+    }
+
+    /* Mobile Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 48;
+      background: rgba(24, 43, 34, 0.94);
+      backdrop-filter: blur(16px);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+      justify-content: space-around;
+    }
+    .dock-item {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 999px;
+      color: #E5DFD5;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .dock-item.cta { background: var(--terracotta); color: #fff; font-weight: 700; }
+
+    @media (max-width: 980px) {
+      .shop-banner { grid-template-columns: 1fr; padding: 28px 22px; }
+      .shop-shell { grid-template-columns: 1fr; }
+      .filter-sidebar { display: none; }
+      .mobile-filter-trigger { display: inline-flex; }
+    }
+    @media (max-width: 768px) {
+      .header-shell { top: 8px; padding: 0 12px; }
+      .nav-links { display: none; }
+      .shop-hero { padding: 0 16px; }
+      .shop-shell { padding: 22px 16px 96px; }
+      .search-box { min-width: 100%; }
+      .products-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      footer { padding-bottom: 96px; }
+      .mobile-dock { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-ribbon">
+    FREE US SHIPPING ON ORDERS $50+ &nbsp;&bull;&nbsp; <span>SUBSCRIBE &amp; SAVE 20% + FREE 25ML WALNUT SCOOP</span>
+  </div>
+
+  <!-- Floating Pill Header -->
+  <div class="header-shell">
+    <header class="pill-nav">
+      <a href="ritulite-redesign-v2.html" class="brand-lockup">
+        <span class="brand-name">Ritulite</span>
+        <span class="brand-tag">Daily Rituals</span>
+      </a>
+      <nav class="nav-links">
+        <a href="ritulite-redesign-v2.html">Home</a>
+        <a href="ritulite-shop.html" class="current">Shop All (37 SKUs)</a>
+        <a href="ritulite-pdp.html">Product Detail</a>
+        <a href="ritulite-redesign-v2.html#quiz">1-Min Quiz</a>
+        <a href="ritulite-redesign-v2.html#bundles">Bundles</a>
+      </nav>
+      <div class="nav-right">
+        <a href="ritulite-redesign-v2.html#quiz" class="btn btn-forest btn-sm">Take Quiz</a>
+        <button class="circle-btn" onclick="toggleCart(true)" aria-label="Open Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-dot" id="bagCount">0</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Collection Banner -->
+  <section class="shop-hero">
+    <div class="shop-banner">
+      <div>
+        <div class="breadcrumb">
+          <a href="ritulite-redesign-v2.html">Home</a> <span>/</span> <span>Shop All Rituals</span>
+        </div>
+        <h1>Shop Functional Coffee, Superfoods &amp; Gear</h1>
+        <p>
+          Filter by category, wellness goal, roast profile, or organic freeze-dried fruit flavor. Every consumable SKU
+          supports <strong>Subscribe &amp; Save 20%</strong> with skip, pause, or cancel anytime.
+        </p>
+      </div>
+      <div class="banner-perks">
+        <div><strong>Tier 1 ($35+):</strong> Free 25ml Walnut Ritual Scoop</div>
+        <div><strong>Tier 2 ($50+):</strong> Free US Shipping + Vintage Dad Cap</div>
+        <div><strong>Tier 3 ($100+):</strong> Free Heavyweight Canvas Tote</div>
+        <div><strong>Tier 4 ($135+):</strong> Free 40oz Insulated Tumbler</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Main Layout -->
+  <main class="shop-shell">
+    <!-- Left Sticky Sidebar (Desktop) -->
+    <aside class="filter-sidebar" aria-label="Product Filters">
+      <div class="filter-group">
+        <h4>Category</h4>
+        <div class="filter-list" id="desktopCatList">
+          <button class="filter-option active" data-cat="all" onclick="setCat('all')"><span>All Products</span><span class="cnt">16</span></button>
+          <button class="filter-option" data-cat="coffee" onclick="setCat('coffee')"><span>Mushroom Coffee</span><span class="cnt">4</span></button>
+          <button class="filter-option" data-cat="superfood" onclick="setCat('superfood')"><span>Superfood Powders</span><span class="cnt">7</span></button>
+          <button class="filter-option" data-cat="merch" onclick="setCat('merch')"><span>Merch &amp; Ritual Gear</span><span class="cnt">5</span></button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Wellness Goal</h4>
+        <div class="benefit-tags" id="desktopGoalList">
+          <button class="b-tag active" data-goal="all" onclick="setGoal('all')">All Goals</button>
+          <button class="b-tag" data-goal="energy" onclick="setGoal('energy')">Energy &amp; Focus</button>
+          <button class="b-tag" data-goal="calm" onclick="setGoal('calm')">Calm &amp; Sleep</button>
+          <button class="b-tag" data-goal="gut" onclick="setGoal('gut')">Gut &amp; Greens</button>
+          <button class="b-tag" data-goal="glow" onclick="setGoal('glow')">Glow &amp; Immunity</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Flavor / Roast Track</h4>
+        <div class="benefit-tags" id="desktopTrackList">
+          <button class="b-tag active" data-track="all" onclick="setTrack('all')">All Tracks</button>
+          <button class="b-tag" data-track="fruit" onclick="setTrack('fruit')">Freeze-Dried Fruit</button>
+          <button class="b-tag" data-track="original" onclick="setTrack('original')">Original Pure</button>
+          <button class="b-tag" data-track="roast" onclick="setTrack('roast')">Medium / Dark Roast</button>
+        </div>
+      </div>
+
+      <button class="btn btn-ghost" style="width:100%;" onclick="resetFilters()">Reset All Filters</button>
+    </aside>
+
+    <!-- Right Toolbar + Product Cards -->
+    <div>
+      <div class="shop-toolbar">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search Lion's Mane, Mango, Sleep..." oninput="applyFilters()" />
+        </div>
+
+        <div class="toolbar-right">
+          <span id="resultCount" style="font-size:12.5px; color:var(--muted); font-weight:600;">Showing 16 products</span>
+          <button class="btn btn-ghost mobile-filter-trigger" onclick="toggleMobileFilter(true)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+            Filters
+          </button>
+          <select class="sort-select" id="sortSelect" onchange="applyFilters()" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="shopGrid"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4 class="serif" style="font-size:24px;">Ritulite</h4>
+        <p style="color:#A9A296; line-height:1.65;">Daily rituals, made lighter. Functional mushroom coffee, organic freeze-dried fruit superfoods, and ritual gear.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#" onclick="setCat('coffee')">Mushroom Coffee (4)</a></li>
+          <li><a href="#" onclick="setCat('superfood')">Superfood Powders (7)</a></li>
+          <li><a href="#" onclick="setCat('merch')">Merch &amp; Gear (5)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="ritulite-redesign-v2.html">Homepage</a></li>
+          <li><a href="ritulite-pdp.html">Product Detail (PDP)</a></li>
+          <li><a href="ritulite-redesign-v2.html#quiz">1-Min Quiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>US Store Policies</h4>
+        <ul>
+          <li>Free US Shipping $50+</li>
+          <li>30-Day Empty-Bag Guarantee</li>
+          <li>Subscribe &amp; Save 20%</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Dock -->
+  <nav class="mobile-dock">
+    <a href="ritulite-redesign-v2.html" class="dock-item"><span>Home</span></a>
+    <button class="dock-item" onclick="toggleMobileFilter(true)"><span>Filters</span></button>
+    <a href="ritulite-pdp.html" class="dock-item cta"><span>View PDP</span></a>
+    <button class="dock-item" onclick="toggleCart(true)"><span>Bag</span></button>
+  </nav>
+
+  <!-- Mobile Filter Bottom Sheet -->
+  <div class="overlay bottom" id="mobileFilterOverlay" onclick="if(event.target.id==='mobileFilterOverlay') toggleMobileFilter(false)">
+    <div class="mobile-filter-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 class="serif" style="font-size:24px;">Filter Rituals</h3>
+        <button style="font-size:26px;" onclick="toggleMobileFilter(false)">&times;</button>
+      </div>
+      <div>
+        <h4 style="font-size:12px; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Category</h4>
+        <div class="benefit-tags">
+          <button class="b-tag active" onclick="setCat('all'); toggleMobileFilter(false)">All (16)</button>
+          <button class="b-tag" onclick="setCat('coffee'); toggleMobileFilter(false)">Coffee (4)</button>
+          <button class="b-tag" onclick="setCat('superfood'); toggleMobileFilter(false)">Superfoods (7)</button>
+          <button class="b-tag" onclick="setCat('merch'); toggleMobileFilter(false)">Gear (5)</button>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:12px; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Wellness Goal</h4>
+        <div class="benefit-tags">
+          <button class="b-tag" onclick="setGoal('energy'); toggleMobileFilter(false)">Energy &amp; Focus</button>
+          <button class="b-tag" onclick="setGoal('calm'); toggleMobileFilter(false)">Calm &amp; Sleep</button>
+          <button class="b-tag" onclick="setGoal('gut'); toggleMobileFilter(false)">Gut &amp; Greens</button>
+          <button class="b-tag" onclick="setGoal('glow'); toggleMobileFilter(false)">Glow &amp; Immunity</button>
+        </div>
+      </div>
+      <button class="btn btn-forest" style="width:100%;" onclick="toggleMobileFilter(false)">Apply Filters</button>
+    </div>
+  </div>
+
+  <!-- Slide-out Bag Drawer -->
+  <div class="overlay right" id="bagOverlay" onclick="if(event.target.id==='bagOverlay') toggleCart(false)">
+    <div class="bag-drawer">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 class="serif" style="font-size:26px;">Your Ritual Bag</h3>
+          <button style="font-size:26px;" onclick="toggleCart(false)">&times;</button>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--border); border-radius:14px; padding:12px; margin:14px 0; font-size:12.5px;">
+          <div id="shipMsg">Add <strong>$50.00</strong> more for <strong>FREE US Shipping</strong></div>
+          <div style="height:6px; background:var(--sand); border-radius:999px; margin-top:8px; overflow:hidden;">
+            <div id="shipBar" style="height:100%; width:0%; background:var(--forest); transition:width 0.3s;"></div>
+          </div>
+        </div>
+      </div>
+      <div id="bagItems" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px;">
+        <p style="text-align:center; color:var(--muted); font-size:13px; margin-top:44px;">Your ritual bag is empty.</p>
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:16px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px; margin-bottom:12px;">
+          <span>Subtotal</span>
+          <span id="bagTotal">$0.00</span>
+        </div>
+        <button class="btn btn-forest" style="width:100%;" onclick="alert('Ready to connect to Medusa /store/carts checkout endpoint!')">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: "daily-edge", cat: "coffee", goal: "energy", track: "roast", title: "Daily Edge Coffee", price: 38, meta: "300g / 30 Cups • ~65–75mg caffeine", desc: "Organic Arabica, Lion's Mane, Rhodiola Rosea, L-Theanine, Cordyceps, B-Vitamins, MCT Oil.", variants: ["Medium Roast", "Dark Roast"], sub: "Subscribe: $30.40/mo (20% OFF) + Free Scoop", bg: "linear-gradient(135deg, #EFE6D8, #DFD0BC)", accent: "#5C4033", type: "pouch" },
+      { id: "forge-coffee", cat: "coffee", goal: "energy", track: "roast", title: "Forge Performance Coffee", price: 39, meta: "300g / 30 Cups • ~60–70mg caffeine", desc: "Organic Arabica, Maca, Tongkat Ali, Cordyceps, Panax Ginseng, Zinc Bisglycinate, Ginger & Black Pepper.", variants: ["Medium Roast", "Dark Roast"], sub: "Subscribe: $31.20/mo (20% OFF)", bg: "linear-gradient(135deg, #E8DFD5, #D4C4B5)", accent: "#3E2C23", type: "pouch" },
+      { id: "reishi-calm", cat: "coffee", goal: "calm", track: "roast", title: "Reishi Calm Coffee", price: 38, meta: "300g / 30 Cups • ~70–80mg caffeine", desc: "Organic Arabica, Fruiting-Body Reishi, Ashwagandha, Lion's Mane, L-Theanine, Cinnamon & Black Pepper.", variants: ["Medium Roast", "Dark Roast"], sub: "Subscribe: $30.40/mo (20% OFF)", bg: "linear-gradient(135deg, #F0E4DC, #DFC8B8)", accent: "#7A4932", type: "pouch" },
+      { id: "maca-power", cat: "coffee", goal: "energy", track: "roast", title: "Maca Power Coffee", price: 38, meta: "300g / 30 Cups • ~65–75mg caffeine", desc: "Organic Arabica, Gelatinized Maca, Cinnamon, Cocoa, Cordyceps, Ginger & Black Pepper.", variants: ["Medium Roast", "Dark Roast"], sub: "Subscribe: $30.40/mo (20% OFF)", bg: "linear-gradient(135deg, #ECE0D6, #D8C2B0)", accent: "#6B3E26", type: "pouch" },
+
+      { id: "forest-guard", cat: "superfood", goal: "gut", track: "fruit", title: "Forest Guard", price: 44, meta: "340g / 30 Scoops • 33–36 kcal", desc: "Spirulina, Chlorella, Wheatgrass, Moringa, Matcha, Turmeric, Ginger, Black Pepper, Inulin, Acerola.", variants: ["Freeze-Dried Green Apple", "Original"], sub: "Subscribe: $35.20/mo (20% OFF)", bg: "linear-gradient(135deg, #DCECE0, #BBD9C3)", accent: "#243E31", type: "pouch" },
+      { id: "cleanse-core", cat: "superfood", goal: "gut", track: "fruit", title: "Cleanse Core", price: 42, meta: "340g / 30 Scoops • 28–33 kcal", desc: "Psyllium Husk, Inulin/FOS, Ginger, Dandelion Root, Slippery Elm, Heat-Stable Probiotics, Licorice, Lemon.", variants: ["Freeze-Dried Mango", "Original"], sub: "Subscribe: $33.60/mo (20% OFF)", bg: "linear-gradient(135deg, #FBF0D9, #F3DCAA)", accent: "#B87A1E", type: "pouch" },
+      { id: "energy-pulse", cat: "superfood", goal: "energy", track: "fruit", title: "Energy Pulse", price: 44, meta: "340g / 30 Scoops • Caffeine-Free", desc: "Beetroot, Maca, Cordyceps, Ginseng, Rhodiola, Ginger, B-Vitamin Premix, Inulin, Cinnamon & Black Pepper.", variants: ["Freeze-Dried Blood Orange", "Original"], sub: "Subscribe: $35.20/mo (20% OFF)", bg: "linear-gradient(135deg, #FADFD7, #F0B9A8)", accent: "#B5442A", type: "pouch" },
+      { id: "feminine-glow", cat: "superfood", goal: "glow", track: "fruit", title: "Feminine Glow", price: 45, meta: "340g / 30 Scoops • 33–37 kcal", desc: "Maca, Shatavari, Red Clover, Raspberry Leaf, Iron Bisglycinate, Evening Primrose, Ashwagandha, Acerola.", variants: ["Freeze-Dried Raspberry", "Original"], sub: "Subscribe: $36.00/mo (20% OFF)", bg: "linear-gradient(135deg, #F8DDE3, #EBB7C3)", accent: "#9E3B55", type: "pouch" },
+      { id: "golden-shield", cat: "superfood", goal: "glow", track: "fruit", title: "Golden Shield", price: 43, meta: "340g / 30 Scoops • 34–38 kcal", desc: "Turmeric, Ginger, Elderberry, Astragalus, Reishi, Acerola Cherry, Zinc Yeast, Inulin, Black Pepper.", variants: ["Freeze-Dried Pineapple", "Original"], sub: "Subscribe: $34.40/mo (20% OFF)", bg: "linear-gradient(135deg, #FAF1D6, #EFE0A8)", accent: "#9C7B16", type: "pouch" },
+      { id: "calm-rose", cat: "superfood", goal: "calm", track: "fruit", title: "Calm Rose", price: 44, meta: "340g / 30 Scoops • 32–36 kcal", desc: "Ashwagandha, Magnesium Citrate, Lemon Balm, Rose Petal, Chamomile, Glycine, Inulin, Acerola, L-Theanine.", variants: ["Freeze-Dried Strawberry", "Original"], sub: "Subscribe: $35.20/mo (20% OFF)", bg: "linear-gradient(135deg, #F9E0E0, #EEBFBF)", accent: "#A84448", type: "pouch" },
+      { id: "deep-rest", cat: "superfood", goal: "calm", track: "fruit", title: "Deep Rest", price: 45, meta: "340g / 30 Scoops • 31–35 kcal", desc: "Ashwagandha, Magnesium Glycinate, Passionflower, Chamomile, Reishi, L-Theanine, Valerian Root, Inulin.", variants: ["Freeze-Dried Blueberry", "Original"], sub: "Subscribe: $36.00/mo (20% OFF)", bg: "linear-gradient(135deg, #E2E4F3, #C3C8E6)", accent: "#3D467A", type: "pouch" },
+
+      { id: "dad-cap", cat: "merch", goal: "all", track: "original", title: "Vintage Washed Dad Cap", price: 26, meta: "Washed Mocha Cotton • Adjustable", desc: "Everyday outdoor & morning coffee run cap; unlocked free in spin wheel on $50+ orders.", variants: ["Washed Mocha"], sub: "Free Gift Tier on $50+ Orders", bg: "linear-gradient(135deg, #EDE7DF, #DCD2C5)", accent: "#6B584C", type: "gear" },
+      { id: "canvas-tote", cat: "merch", goal: "all", track: "original", title: "Everyday Ritual Canvas Totes", price: 32, meta: "Heavyweight 16oz Canvas • 2 Styles", desc: "Bold Slate Blue statement tote & Classic Natural/Forest Green boat tote; free on $100+ orders.", variants: ["Slate Blue Bold", "Natural / Forest Green"], sub: "Free Gift Tier on $100+ Orders", bg: "linear-gradient(135deg, #E4ECEF, #CBDCE3)", accent: "#276670", type: "gear" },
+      { id: "walnut-scoop", cat: "merch", goal: "all", track: "original", title: "Walnut & Brushed Steel Scoops", price: 16, meta: "Walnut Handle + Brass + 304 Steel", desc: "4ml (14g), 8ml (18g), 25ml standard serving scoop (30g), or Full Trio Set.", variants: ["25ml Standard", "4ml", "8ml", "Trio Set"], sub: "Free 25ml Scoop on $35+ or 1st Sub", bg: "linear-gradient(135deg, #EFE8DD, #DFD3C0)", accent: "#5D4037", type: "gear" },
+      { id: "coconut-bowl", cat: "merch", goal: "gut", track: "original", title: "Organic Coconut Bowl & Spoon Set", price: 28, meta: "2 Coconut Bowls + 2 Wood Spoons", desc: "Eco-friendly kraft gift box designed for smoothie bowls and freeze-dried superfood toppings.", variants: ["2 Bowls + 2 Spoons Set"], sub: "Included in Smoothie Bowl Kit", bg: "linear-gradient(135deg, #F3E9DE, #E3D1BD)", accent: "#795548", type: "gear" },
+      { id: "tumbler-40oz", cat: "merch", goal: "all", track: "original", title: "40oz Insulated Ritual Tumbler", price: 38, meta: "Double-Wall Vacuum Steel • 7 Shades", desc: "Cupholder-friendly 40oz tumbler with straw & handle matching your superfood palette.", variants: ["Sage Mist", "Blush Rose", "Terracotta", "Cream", "Lavender"], sub: "Free Gift Tier on $135+ Orders", bg: "linear-gradient(135deg, #E5EDE8, #CEDED4)", accent: "#243E31", type: "gear" }
+    ];
+
+    let state = { cat: "all", goal: "all", track: "all" };
+    const chosen = {};
+    products.forEach(p => chosen[p.id] = p.variants[0]);
+
+    function svgArt(p) {
+      if (p.type === "pouch") {
+        return `<svg width="110" height="134" viewBox="0 0 114 138" fill="none">
+          <rect x="12" y="8" width="90" height="122" rx="15" fill="#FFF" fill-opacity="0.94" stroke="${p.accent}" stroke-width="2"/>
+          <line x1="18" y1="22" x2="96" y2="22" stroke="${p.accent}" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+          <circle cx="57" cy="54" r="18" fill="${p.accent}" fill-opacity="0.13"/>
+          <text x="57" y="58" text-anchor="middle" fill="${p.accent}" font-family="Cormorant Garamond, serif" font-weight="700" font-size="14">Ritulite</text>
+          <rect x="26" y="82" width="62" height="6" rx="3" fill="${p.accent}" fill-opacity="0.75"/>
+          <rect x="34" y="94" width="46" height="4" rx="2" fill="${p.accent}" fill-opacity="0.35"/>
+          <rect x="40" y="110" width="34" height="10" rx="5" fill="${p.accent}"/>
+        </svg>`;
+      }
+      return `<svg width="110" height="134" viewBox="0 0 114 138" fill="none">
+        <circle cx="57" cy="69" r="44" fill="#FFF" fill-opacity="0.9" stroke="${p.accent}" stroke-width="2"/>
+        <circle cx="57" cy="69" r="34" stroke="${p.accent}" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+        <text x="57" y="66" text-anchor="middle" fill="${p.accent}" font-family="Cormorant Garamond, serif" font-weight="700" font-size="14">RITULITE</text>
+        <text x="57" y="82" text-anchor="middle" fill="${p.accent}" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="8.5">RITUAL GEAR</text>
+      </svg>`;
+    }
+
+    function setCat(c) {
+      state.cat = c;
+      document.querySelectorAll("#desktopCatList .filter-option").forEach(b => b.classList.toggle("active", b.dataset.cat === c));
+      applyFilters();
+    }
+    function setGoal(g) {
+      state.goal = g;
+      document.querySelectorAll("#desktopGoalList .b-tag").forEach(b => b.classList.toggle("active", b.dataset.goal === g));
+      applyFilters();
+    }
+    function setTrack(t) {
+      state.track = t;
+      document.querySelectorAll("#desktopTrackList .b-tag").forEach(b => b.classList.toggle("active", b.dataset.track === t));
+      applyFilters();
+    }
+    function resetFilters() {
+      state = { cat: "all", goal: "all", track: "all" };
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "featured";
+      setCat("all"); setGoal("all"); setTrack("all");
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let filtered = products.filter(p => {
+        if (state.cat !== "all" && p.cat !== state.cat) return false;
+        if (state.goal !== "all" && p.goal !== state.goal && p.goal !== "all") return false;
+        if (state.track === "fruit" && !p.variants.some(v => v.includes("Freeze-Dried"))) return false;
+        if (state.track === "original" && !p.variants.includes("Original") && p.cat !== "merch") return false;
+        if (state.track === "roast" && p.cat !== "coffee") return false;
+        if (q && !(p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.variants.join(" ").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+
+      document.getElementById("resultCount").textContent = `Showing ${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+      document.getElementById("shopGrid").innerHTML = filtered.map(p => `
+        <article class="sku-card">
+          <div>
+            <div class="sku-art" style="background:${p.bg};" onclick="window.location.href='ritulite-pdp.html?id=${p.id}'">
+              <span class="pill-tl">${p.cat}</span>
+              <span class="pill-tr">$${p.price}.00</span>
+              ${svgArt(p)}
+            </div>
+            <div class="sku-body">
+              <a href="ritulite-pdp.html?id=${p.id}" class="sku-title-link">${p.title}</a>
+              <div class="sku-meta">${p.meta}</div>
+              <p class="sku-desc">${p.desc}</p>
+              <div class="variant-pills">
+                ${p.variants.map((v, i) => `<button type="button" class="v-pill ${chosen[p.id]===v?'selected':''}" onclick="setVar('${p.id}','${v}',this)">${v}</button>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="sku-foot">
+            <div class="sub-strip">${p.sub}</div>
+            <div class="card-actions">
+              <button type="button" class="atc-btn" onclick="addBag('${p.id}')">Add to Bag &bull; $${p.price}</button>
+              <a href="ritulite-pdp.html?id=${p.id}" class="pdp-link-btn">Details</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setVar(id, val, btn) {
+      chosen[id] = val;
+      btn.parentElement.querySelectorAll(".v-pill").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    applyFilters();
+
+    /* Bag & Mobile Filter Overlays */
+    let bag = [];
+    function toggleCart(show) { document.getElementById("bagOverlay").classList.toggle("open", show); }
+    function toggleMobileFilter(show) { document.getElementById("mobileFilterOverlay").classList.toggle("open", show); }
+
+    function addBag(id) {
+      const p = products.find(x => x.id === id);
+      const v = chosen[id];
+      const key = `${id}__${v}`;
+      const hit = bag.find(x => x.key === key);
+      if (hit) hit.qty++; else bag.push({ key, title: p.title, v, price: p.price, qty: 1 });
+      drawBag();
+      toggleCart(true);
+    }
+    function modQty(key, d) {
+      const i = bag.findIndex(x => x.key === key);
+      if (i < 0) return;
+      bag[i].qty += d;
+      if (bag[i].qty <= 0) bag.splice(i, 1);
+      drawBag();
+    }
+    function drawBag() {
+      const qty = bag.reduce((s, x) => s + x.qty, 0);
+      const sum = bag.reduce((s, x) => s + x.price * x.qty, 0);
+      document.getElementById("bagCount").textContent = qty;
+      document.getElementById("bagTotal").textContent = `$${sum.toFixed(2)}`;
+      document.getElementById("shipBar").style.width = `${Math.min(100, (sum / 50) * 100)}%`;
+      document.getElementById("shipMsg").innerHTML = sum >= 50
+        ? `Unlocked <strong>FREE US Shipping!</strong>`
+        : `Add <strong>$${(50 - sum).toFixed(2)}</strong> more for <strong>FREE US Shipping</strong>`;
+      document.getElementById("bagItems").innerHTML = bag.length ? bag.map(x => `
+        <div style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px; display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+          <div><strong>${x.title}</strong><div style="font-size:12px; color:var(--muted);">${x.v} &bull; $${x.price}</div></div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="v-pill" onclick="modQty('${x.key}',-1)">-</button>
+            <strong>${x.qty}</strong>
+            <button class="v-pill" onclick="modQty('${x.key}',1)">+</button>
+          </div>
+        </div>
+      `).join("") : `<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:44px;">Your ritual bag is empty.</p>`;
+    }
+  </script>
+</body>
+</html>

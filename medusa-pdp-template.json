@@ -1,0 +1,162 @@
+{
+  "forest-guard-immunity-boost": {
+    "badge": "Immunity & Greens",
+    "subtitle": "Daily Greens & Antioxidant Defense • 340g / 30 Scoops",
+    "stage_badge": "USDA Organic • 30 Scoops",
+    "kcal_tag": "36 kcal • 0g Added Sugar",
+    "ingredients_summary": "Organic Spirulina, Organic Chlorella, Organic Wheatgrass, Organic Moringa Leaf, Ceremonial Matcha, Organic Turmeric Root, Ginger Root, Black Pepper Extract, Organic Agave Inulin, Acerola Cherry, Organic Freeze-Dried Green Apple.",
+    "facts": [
+      { "label": "Serving Size", "value": "1 Scoop (11.3g)" },
+      { "label": "Calories", "value": "36 kcal (Fruit) / 33 kcal (Original)" },
+      { "label": "Added Sugars", "value": "0g (Zero Stevia / Zero Gums)" },
+      { "label": "Organic Greens Blend", "value": "5,200 mg" },
+      { "label": "Prebiotic Inulin", "value": "3,100 mg" }
+    ],
+    "prep": "Add 1 level 25ml scoop (11.3g) into 8–10 oz of cold water, coconut water, or your morning smoothie. Shake or froth for 15 seconds.",
+    "marquee_items": [
+      "Real Freeze-Dried Organic Fruit",
+      "0g Added Sugar",
+      "Zero Stevia Aftertaste",
+      "Prebiotics & Bioavailable Botanicals",
+      "3rd-Party Lab Tested"
+    ],
+    "ingredients": [
+      {
+        "name": "Organic Spirulina & Chlorella",
+        "badge": "Daily Greens",
+        "desc": "Cold-processed microalgae rich in chlorophyll, plant protein, and trace minerals.",
+        "image": ""
+      },
+      {
+        "name": "Freeze-Dried Green Apple",
+        "badge": "Real Fruit Flavor",
+        "desc": "Crisp orchard apple freeze-dried at peak ripeness—bright taste with 0g added sugar.",
+        "image": ""
+      },
+      {
+        "name": "Organic Agave Inulin",
+        "badge": "Gut & Prebiotic",
+        "desc": "Gentle plant prebiotic fiber that nourishes gut flora and eases bloating.",
+        "image": ""
+      },
+      {
+        "name": "Turmeric, Ginger & Piperine",
+        "badge": "Immunity Shield",
+        "desc": "Warming botanical roots paired with black pepper extract for high absorption.",
+        "image": ""
+      },
+      {
+        "name": "Ceremonial Matcha & Moringa",
+        "badge": "Clean Vitality",
+        "desc": "Whole-leaf antioxidants supporting calm daytime energy without crashes.",
+        "image": ""
+      },
+      {
+        "name": "Acerola Natural Vitamin C",
+        "badge": "Antioxidant Boost",
+        "desc": "100% daily whole-food Vitamin C for daily immune defense.",
+        "image": ""
+      }
+    ],
+    "certifications": [
+      { "label": "0g Added Sugar", "image": "" },
+      { "label": "Zero Stevia", "image": "" },
+      { "label": "Dairy Free", "image": "" },
+      { "label": "Gluten Free", "image": "" },
+      { "label": "Non-GMO", "image": "" },
+      { "label": "100% Vegan", "image": "" },
+      { "label": "USDA Organic", "image": "" },
+      { "label": "Lab Tested", "image": "" }
+    ],
+    "testimonials": [
+      {
+        "name": "Hannah W.",
+        "initials": "HW",
+        "headline": "FINALLY ZERO GRASSY AFTERTASTE",
+        "quote": "I threw out three other greens powders because of the chalky stevia taste. Forest Guard tastes crisp and refreshing in cold water.",
+        "meta": "Austin, TX • Verified Buyer",
+        "image": "",
+        "video": "",
+        "poster": ""
+      },
+      {
+        "name": "Priya N.",
+        "initials": "PN",
+        "headline": "WAY LESS BLOATING AFTER LUNCH",
+        "quote": "Mixes completely smooth and tastes like real fruit. Digestion feels noticeably lighter within the first two weeks.",
+        "meta": "Chicago, IL • Verified Subscriber",
+        "image": "",
+        "video": "",
+        "poster": ""
+      }
+    ],
+    "timeline_cards": [
+      {
+        "period": "Day 1–30",
+        "title": "Lighter Daily Rhythm",
+        "points": [
+          "Refreshing cold-water ritual you actually look forward to",
+          "Noticeably lighter post-meal digestion and less bloating",
+          "Steady natural hydration without sugar crashes"
+        ]
+      },
+      {
+        "period": "Day 31–60",
+        "title": "Visible & Felt Momentum",
+        "points": [
+          "More consistent afternoon energy and clearer focus",
+          "Supported gut regularity and nutrient absorption",
+          "Easy 15-second habit that sticks every day"
+        ]
+      },
+      {
+        "period": "Day 61–90+",
+        "title": "Long-Term Resilience",
+        "points": [
+          "Stronger daily immunity and antioxidant defense",
+          "Balanced microbiome and sustained digestive comfort",
+          "Consistent whole-food nutrition year-round"
+        ]
+      }
+    ],
+    "compare_rows": [
+      { "ingredient": "Organic Supergreens & Matcha", "comparePrice": "$38" },
+      { "ingredient": "Prebiotic Fiber & Ginger", "comparePrice": "$26" },
+      { "ingredient": "Turmeric + Piperine Extract", "comparePrice": "$28" },
+      { "ingredient": "Freeze-Dried Organic Fruit", "comparePrice": "$22" },
+      { "ingredient": "Acerola Natural Vitamin C", "comparePrice": "$20" }
+    ],
+    "steps": [
+      { "step": "01", "title": "Scoop", "desc": "Add 1 level 25ml scoop (11.3g) into a tall glass or shaker." },
+      { "step": "02", "title": "Pour & Shake", "desc": "Mix with 8–10 oz of cold or sparkling water for 15 seconds." },
+      { "step": "03", "title": "Enjoy Daily", "desc": "Sip over ice or blend into your morning smoothie bowl." }
+    ],
+    "stats": [
+      { "percent": 93, "label": "Preferred the real fruit taste over stevia greens" },
+      { "percent": 88, "label": "Reported lighter digestion & less bloating in 30 days" },
+      { "percent": 90, "label": "Stuck with their daily ritual consistently past 60 days" }
+    ],
+    "faqs": [
+      {
+        "q": "Why does Forest Guard taste clean instead of grassy?",
+        "a": "We use real organic freeze-dried green apple instead of masking bitter greens with stevia or artificial sweeteners."
+      },
+      {
+        "q": "Is there any added sugar or stevia?",
+        "a": "Zero added sugar, zero stevia, and zero synthetic gums."
+      },
+      {
+        "q": "What is the difference between Original and Freeze Dried?",
+        "a": "Freeze Dried includes real freeze-dried organic fruit for crisp cold-water mixing. Original is pure unflavored botanicals ideal for smoothies."
+      }
+    ],
+    "pdp_story": {
+      "ingredientsTitle": "Targeted Immunity & Greens Without Grassy Taste",
+      "splitTitle": "Crisp Real Fruit. Zero Stevia. Built for Daily Consistency.",
+      "splitPill": "0g Added Sugar • Zero Stevia",
+      "compareTotal": "$134",
+      "showComparison": true,
+      "showStats": true
+    }
+  }
+}

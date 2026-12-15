@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ritulite — Daily Rituals, Made Lighter | Functional Coffee &amp; Superfoods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       UI/UX PRO MAX: LUXURY BOTANICAL EDITORIAL DTC ARCHITECTURE
+       Palette Preserved: Forest (#243E31), Terracotta (#C47341), Cream (#FAF7F2),
+       Sand (#F1ECE3), Charcoal (#1A1918), Teal (#276670)
+       ========================================================================== */
+    :root {
+      --forest: #243E31;
+      --forest-deep: #182B22;
+      --forest-soft: #E6EFEA;
+      --terracotta: #C47341;
+      --terracotta-deep: #A65828;
+      --terracotta-soft: #FCEEE5;
+      --teal: #276670;
+      --teal-soft: #E3EFF1;
+      --charcoal: #1A1918;
+      --cream: #FAF7F2;
+      --sand: #F1ECE3;
+      --sand-dark: #E4DDD0;
+      --border: rgba(26, 25, 24, 0.11);
+      --muted: #5F5B53;
+      --white: #FFFFFF;
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --shadow-float: 0 22px 50px -12px rgba(24, 43, 34, 0.14);
+      --shadow-card: 0 10px 30px -10px rgba(26, 25, 24, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* Scroll Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       1. FLOATING PILL HEADER (Architectural Top Bar)
+       ========================================================================== */
+    .top-ribbon {
+      background: var(--forest-deep);
+      color: #F4EFE6;
+      font-size: 11.5px;
+      letter-spacing: 0.6px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .top-ribbon span { color: #F5C396; font-weight: 700; }
+
+    .header-shell {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .pill-nav {
+      pointer-events: auto;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: rgba(250, 247, 242, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(26, 25, 24, 0.1);
+      border-radius: 999px;
+      padding: 10px 14px 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(26, 25, 24, 0.06);
+      transition: transform 0.3s var(--ease-expo), background 0.3s;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--forest);
+      line-height: 1;
+    }
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease-spring), background 0.2s, box-shadow 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-forest { background: var(--forest); color: #fff; box-shadow: 0 8px 20px rgba(36, 62, 49, 0.2); }
+    .btn-forest:hover { background: var(--forest-deep); transform: translateY(-2px); }
+    .btn-terra { background: var(--terracotta); color: #fff; box-shadow: 0 8px 20px rgba(196, 115, 65, 0.25); }
+    .btn-terra:hover { background: var(--terracotta-deep); transform: translateY(-2px); }
+    .btn-ghost { background: var(--white); border: 1px solid var(--border); color: var(--charcoal); }
+    .btn-ghost:hover { background: var(--sand); transform: translateY(-2px); }
+    .btn-sm { min-height: 38px; padding: 7px 16px; font-size: 12.5px; }
+
+    .circle-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--charcoal);
+      transition: 0.2s;
+    }
+    .circle-btn:hover { background: var(--sand); border-color: var(--forest); }
+    .bag-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    /* ==========================================================================
+       2. EDITORIAL GALLERY HERO (Completely Re-Architected)
+       ========================================================================== */
+    .hero-gallery {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--terracotta-soft);
+      color: var(--terracotta-deep);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 6vw, 76px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--charcoal);
+      margin-bottom: 20px;
+    }
+    .hero-title i {
+      font-style: italic;
+      color: var(--forest);
+      font-weight: 500;
+    }
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .avatar-stack { display: flex; }
+    .avatar-stack span {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid var(--cream);
+      margin-left: -8px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .avatar-stack span:first-child { margin-left: 0; background: var(--forest); }
+    .avatar-stack span:nth-child(2) { background: var(--terracotta); }
+    .avatar-stack span:nth-child(3) { background: var(--teal); }
+
+    /* Interactive Orbital Ritual Stage (Right Hero Visual) */
+    .ritual-stage {
+      position: relative;
+      border-radius: 32px;
+      background: linear-gradient(155deg, #243E31 0%, #16261E 100%);
+      padding: 32px;
+      color: var(--cream);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ritual-stage::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 115, 65, 0.28) 0%, transparent 70%);
+      top: -80px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .stage-switcher {
+      display: inline-flex;
+      background: rgba(255,255,255,0.08);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      width: fit-content;
+      z-index: 2;
+    }
+    .stage-tab {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #D2CCC0;
+      transition: 0.25s;
+    }
+    .stage-tab.active { background: var(--cream); color: var(--forest); }
+
+    .stage-center {
+      position: relative;
+      z-index: 2;
+      margin: 22px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .floating-pouch {
+      background: linear-gradient(180deg, #F6EFE6 0%, #E3D6C4 100%);
+      border-radius: 22px;
+      padding: 20px 16px;
+      color: var(--charcoal);
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .stage-specs { display: grid; gap: 10px; }
+    .glass-metric {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 13px 16px;
+      backdrop-filter: blur(8px);
+    }
+    .glass-metric strong { display: block; font-size: 14px; color: #F5C396; }
+    .glass-metric span { font-size: 12px; color: #DCD6CA; }
+
+    /* ==========================================================================
+       3. INFINITE MARQUEE STRIP
+       ========================================================================== */
+    .marquee-wrap {
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      overflow: hidden;
+      display: flex;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 44px;
+      white-space: nowrap;
+      animation: scrollMarquee 28s linear infinite;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 12px; }
+    .marquee-track span::after { content: "2"; color: var(--terracotta); font-size: 16px; }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       4. TASTE ARCHITECTURE: INTERACTIVE SPLIT-SCREEN COMPARISON
+       ========================================================================== */
+    .section-wrap { max-width: 1320px; margin: 0 auto; padding: 88px 24px; }
+    .section-intro { max-width: 720px; margin-bottom: 42px; }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4.2vw, 50px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .taste-architect {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+    .track-card {
+      border-radius: 28px;
+      padding: 34px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s var(--ease-expo), box-shadow 0.3s;
+    }
+    .track-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+    .track-fruit { background: linear-gradient(145deg, #FFFDFB 0%, #FCEEE5 100%); }
+    .track-pure  { background: linear-gradient(145deg, #FFFDFB 0%, #E6EFEA 100%); }
+    .track-roast {
+      grid-column: 1 / -1;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 26px 34px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .fruit-orbit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+    .fruit-badge {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid rgba(196, 115, 65, 0.25);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--terracotta-deep);
+    }
+
+    /* ==========================================================================
+       5. FULL-BLEED DARK INTERACTIVE QUIZ STUDIO
+       ========================================================================== */
+    .quiz-studio {
+      background: var(--forest-deep);
+      color: var(--cream);
+      padding: 88px 24px;
+      position: relative;
+    }
+    .quiz-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .quiz-card-dark {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      padding: 34px;
+      backdrop-filter: blur(12px);
+    }
+    .step-dots { display: flex; gap: 8px; margin-bottom: 18px; }
+    .step-dot {
+      height: 5px;
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      transition: background 0.3s;
+    }
+    .step-dot.done { background: var(--terracotta); }
+    .quiz-opt-dark {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      min-height: 52px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--cream);
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      transition: all 0.2s var(--ease-expo);
+    }
+    .quiz-opt-dark:hover {
+      background: var(--cream);
+      color: var(--forest-deep);
+      transform: translateX(6px);
+    }
+    .quiz-outcome {
+      display: none;
+      background: var(--cream);
+      color: var(--charcoal);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    /* ==========================================================================
+       6. CATALOG SHELF (Horizontal Swipe on Mobile + Grid on Desktop)
+       ========================================================================== */
+    .shelf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .seg-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--sand);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+    .seg-btn.active {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(36, 62, 49, 0.2);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 24px;
+    }
+    .sku-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s var(--ease-expo), box-shadow 0.3s;
+    }
+    .sku-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-float); }
+    .sku-art {
+      height: 205px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .sku-art svg { transition: transform 0.35s var(--ease-spring); }
+    .sku-card:hover .sku-art svg { transform: scale(1.06) rotate(-2deg); }
+    .sku-pill-left {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255,255,255,0.92);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .sku-pill-right {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--charcoal);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .sku-body { padding: 20px 22px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .sku-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .sku-desc { font-size: 13px; color: #3F3B34; line-height: 1.5; }
+    .variant-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .v-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      transition: 0.15s;
+    }
+    .v-pill.selected { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .sku-foot { padding: 0 22px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .sub-strip {
+      font-size: 11.5px;
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .atc-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 999px;
+      background: var(--charcoal);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .atc-btn:hover { background: var(--terracotta); }
+
+    /* ==========================================================================
+       7. COMPARISON, BUNDLES & JOURNAL ACCORDION/CARDS
+       ========================================================================== */
+    .matrix-wrap {
+      margin-top: 64px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 18px 22px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: var(--forest); color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .hl-col { background: rgba(36, 62, 49, 0.04); font-weight: 600; color: var(--forest); }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .ed-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+    }
+    .ed-list { list-style: none; margin-top: 18px; display: grid; gap: 14px; }
+    .ed-list li {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .fda-bar {
+      margin-top: 32px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       8. FOOTER & MOBILE APP DOCK
+       ========================================================================== */
+    footer {
+      background: var(--charcoal);
+      color: #D8D2C7;
+      padding: 64px 24px 40px;
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      font-size: 13.5px;
+    }
+    footer h4 { color: #fff; margin-bottom: 14px; font-size: 14px; }
+    footer ul { list-style: none; display: grid; gap: 9px; }
+    .footer-base {
+      max-width: 1320px;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid #302E2C;
+      font-size: 12px;
+      color: #9A948A;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile Floating App-Style Bottom Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 48;
+      background: rgba(24, 43, 34, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+      justify-content: space-around;
+      align-items: center;
+    }
+    .dock-item {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 999px;
+      color: #E5DFD5;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .dock-item.cta {
+      background: var(--terracotta);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Drawers & Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 18, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 95;
+    }
+    .overlay.open { display: flex; }
+    .overlay.right { justify-content: flex-end; }
+    .overlay.center { align-items: center; justify-content: center; padding: 16px; }
+
+    .bag-drawer {
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      background: var(--cream);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wheel-modal {
+      background: var(--white);
+      border-radius: 28px;
+      max-width: 440px;
+      width: 100%;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-float);
+    }
+    .wheel-box { position: relative; width: 200px; height: 200px; margin: 18px auto; }
+    .wheel-needle {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 18px solid var(--charcoal);
+      z-index: 5;
+    }
+    .wheel-circle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 6px solid var(--forest);
+      background: conic-gradient(
+        var(--forest) 0deg 60deg,
+        var(--terracotta) 60deg 120deg,
+        var(--teal) 120deg 180deg,
+        #8C6239 180deg 240deg,
+        #3F6B54 240deg 300deg,
+        #B85D3B 300deg 360deg
+      );
+      display: grid;
+      place-items: center;
+      transition: transform 2.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+    .wheel-cap {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    /* ==========================================================================
+       MOBILE-FIRST RESPONSIVE ADAPTATION
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-gallery, .taste-architect, .quiz-inner { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .header-shell { top: 8px; padding: 0 12px; }
+      .pill-nav { padding: 8px 12px 8px 18px; }
+      .nav-links, .desktop-spin { display: none; }
+      .hero-gallery { padding: 24px 16px 40px; gap: 28px; }
+      .ritual-stage { min-height: auto; padding: 22px 18px; border-radius: 24px; }
+      .stage-center { grid-template-columns: 1fr; }
+      .section-wrap { padding: 56px 16px; }
+      .track-card { padding: 24px 20px; border-radius: 22px; }
+      .quiz-studio { padding: 56px 16px; }
+      .quiz-card-dark { padding: 22px 18px; }
+
+      /* Mobile Horizontal Swipe Product Shelf with Snap */
+      .catalog-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 14px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .sku-card {
+        min-width: 82vw;
+        max-width: 82vw;
+        scroll-snap-align: start;
+      }
+      .editorial-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      footer { padding-bottom: 100px; }
+      .mobile-dock { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Shipping & Perk Ticker -->
+  <div class="top-ribbon" id="topRibbon">
+    FREE US SHIPPING ON ORDERS $50+ &nbsp;&bull;&nbsp; <span>SUBSCRIBE &amp; SAVE 20% + FREE 25ML WALNUT SCOOP</span>
+  </div>
+
+  <!-- 1. Floating Pill Header -->
+  <div class="header-shell">
+    <header class="pill-nav">
+      <a href="#" class="brand-lockup">
+        <span class="brand-name">Ritulite</span>
+        <span class="brand-tag">Daily Rituals</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#taste">Why Ritulite</a>
+        <a href="#quiz">1-Min Quiz</a>
+        <a href="#catalog">Shop (37 SKUs)</a>
+        <a href="#bundles">Bundles</a>
+        <a href="#journal">Journal</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="btn btn-terra btn-sm desktop-spin" onclick="openWheel()">Spin &amp; Win</button>
+        <button class="circle-btn" onclick="toggleCart(true)" aria-label="Open Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-dot" id="bagCount">0</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- 2. Editorial Gallery Hero -->
+  <section class="hero-gallery">
+    <div class="reveal in-view">
+      <div class="kicker">US DTC Wellness &amp; Functional Coffee</div>
+      <h1 class="hero-title">Daily Rituals, <i>Made Lighter.</i></h1>
+      <p class="hero-sub">
+        Clean energy and targeted daily nutrition crafted with 100% Organic Arabica mushroom coffee,
+        fruiting-body adaptogens, and real organic freeze-dried fruit superfoods—zero jitters, zero afternoon crash,
+        and zero grassy aftertaste.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-forest">Explore 37 SKUs</a>
+        <a href="#quiz" class="btn btn-ghost">Take 1-Min Quiz</a>
+        <button class="btn btn-terra" onclick="openWheel()">Spin for Free Gift</button>
+      </div>
+
+      <div class="hero-proof">
+        <div class="avatar-stack">
+          <span>JM</span><span>AL</span><span>SK</span>
+        </div>
+        <div>
+          <strong style="color:var(--charcoal);">&#9733;&#9733;&#9733;&#9733;&#9733; 4.9/5</strong> from 1,850+ US members &bull; 30-Day Empty-Bag Guarantee
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Ritual Stage (AM Coffee vs PM Superfood Switcher) -->
+    <div class="ritual-stage reveal in-view">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; z-index:2;">
+        <div class="stage-switcher" role="tablist">
+          <button class="stage-tab active" onclick="switchStage('am', this)">AM Focus Ritual</button>
+          <button class="stage-tab" onclick="switchStage('fruit', this)">Fruity Greens</button>
+          <button class="stage-tab" onclick="switchStage('pm', this)">PM Deep Rest</button>
+        </div>
+        <span style="font-size:11px; font-weight:700; color:#F5C396; letter-spacing:1px;">SAVE 20%</span>
+      </div>
+
+      <div class="stage-center" id="stageContent">
+        <div class="floating-pouch">
+          <div style="font-size:10px; font-weight:700; letter-spacing:1px; color:var(--terracotta); text-transform:uppercase;">300g &bull; 30 Cups</div>
+          <div class="serif" style="font-size:24px; font-weight:700; color:var(--forest); margin:6px 0;">Ritulite</div>
+          <div style="font-weight:700; font-size:15px;">Daily Edge Coffee</div>
+          <p style="font-size:11.5px; color:var(--muted); margin-top:6px;">Organic Arabica + Lion's Mane + L-Theanine + Cordyceps</p>
+          <div style="margin-top:12px; display:inline-block; padding:4px 10px; border-radius:999px; background:var(--forest); color:#fff; font-size:11px; font-weight:600;">Medium / Dark Roast</div>
+        </div>
+        <div class="stage-specs">
+          <div class="glass-metric">
+            <strong>~65–75mg Clean Caffeine</strong>
+            <span>Half the caffeine of regular coffee with L-Theanine calm focus.</span>
+          </div>
+          <div class="glass-metric">
+            <strong>100% Fruiting-Body Extracts</strong>
+            <span>Zero mycelium grain fillers, zero artificial gums or sweeteners.</span>
+          </div>
+          <div class="glass-metric">
+            <strong>Free 25ml Walnut Scoop</strong>
+            <span>Included automatically on your first monthly subscription box.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#C9C3B8; border-top:1px solid rgba(255,255,255,0.12); padding-top:14px; z-index:2;">
+        <span>3rd-Party Lab Tested for Purity</span>
+        <a href="#catalog" style="color:#F5C396; font-weight:700;">Browse All Formulas &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Marquee Trust Strip -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>100% Fruiting Body Mushrooms</span>
+      <span>0g Added Sugar</span>
+      <span>Organic Freeze-Dried Fruit Infusions</span>
+      <span>Zero Stevia Aftertaste</span>
+      <span>30-Day Empty-Bag Guarantee</span>
+      <span>Free US Shipping $50+</span>
+      <span>100% Fruiting Body Mushrooms</span>
+      <span>0g Added Sugar</span>
+      <span>Organic Freeze-Dried Fruit Infusions</span>
+      <span>Zero Stevia Aftertaste</span>
+      <span>30-Day Empty-Bag Guarantee</span>
+      <span>Free US Shipping $50+</span>
+    </div>
+  </div>
+
+  <!-- 4. Solving the Superfood Taste Pain Point -->
+  <section id="taste" class="section-wrap">
+    <div class="section-intro reveal">
+      <div class="kicker">The Superfood Taste Problem — Solved</div>
+      <h2 class="section-title">Great Formulas Shouldn't Taste Like Lawn Clippings.</h2>
+      <p style="color:var(--muted); font-size:16px;">
+        Across the greens and superfood category, the #1 reason customers quit is chalky bitterness or fake stevia
+        sweeteners. Ritulite gives you two intentional tracks—real freeze-dried fruit or pure unflavored botanicals.
+      </p>
+    </div>
+
+    <div class="taste-architect reveal">
+      <div class="track-card track-fruit">
+        <div>
+          <span class="kicker" style="margin-bottom:10px;">Beginner &amp; Taste-First Track</span>
+          <h3 class="serif" style="font-size:28px; margin-bottom:10px;">Organic Freeze-Dried Fruit Infusions</h3>
+          <p style="font-size:14px; color:var(--muted);">
+            Crafted with real organic freeze-dried fruit powders—<strong>0g added sugar</strong>, zero stevia aftertaste,
+            and only ~2–5 kcal difference per scoop.
+          </p>
+          <div class="fruit-orbit">
+            <span class="fruit-badge">Green Apple</span>
+            <span class="fruit-badge">Mango</span>
+            <span class="fruit-badge">Blood Orange</span>
+            <span class="fruit-badge">Raspberry</span>
+            <span class="fruit-badge">Pineapple</span>
+            <span class="fruit-badge">Strawberry</span>
+            <span class="fruit-badge">Blueberry</span>
+          </div>
+        </div>
+        <a href="#catalog" class="btn btn-terra btn-sm" style="width:fit-content;" onclick="filterCat('superfood')">Shop Fruit Superfoods</a>
+      </div>
+
+      <div class="track-card track-pure">
+        <div>
+          <span class="kicker" style="background:var(--forest-soft); color:var(--forest); margin-bottom:10px;">Purist Botanical Track</span>
+          <h3 class="serif" style="font-size:28px; margin-bottom:10px;">Original Unflavored Blends</h3>
+          <p style="font-size:14px; color:var(--muted); margin-bottom:22px;">
+            Pure roots, fruiting-body mushrooms, prebiotic fibers, and plant extracts without fruit flavorings—ideal
+            for green smoothies, overnight oats, or purists who prefer clean, unaltered botanicals.
+          </p>
+        </div>
+        <a href="#catalog" class="btn btn-forest btn-sm" style="width:fit-content;" onclick="filterCat('superfood')">Explore Original Blends</a>
+      </div>
+
+      <div class="track-roast">
+        <div>
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:var(--teal);">Coffee Roast Precision</span>
+          <h3 class="serif" style="font-size:24px; margin-top:2px;">Medium Roast &amp; Dark Roast Selection on Every Coffee</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin-top:4px;">
+            Pick smooth hazelnut-cocoa <strong>Medium Roast</strong> or bold, low-acid <strong>Dark Roast</strong> for hot brews or iced lattes.
+          </p>
+        </div>
+        <a href="#catalog" class="btn btn-ghost btn-sm" onclick="filterCat('coffee')">Shop Mushroom Coffee</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Full-Bleed Dark Interactive Quiz Studio -->
+  <section id="quiz" class="quiz-studio">
+    <div class="quiz-inner reveal">
+      <div>
+        <div class="kicker" style="background:rgba(255,255,255,0.1); color:#F5C396;">1-Minute Ritual Finder</div>
+        <h2 class="section-title" style="color:#fff;">Not Sure Where to Start? Take the 5-Step Quiz.</h2>
+        <p style="color:#CFC9BD; font-size:15.5px; margin-bottom:22px;">
+          Answer 5 quick questions across your daily routine, digestion, workouts, sleep, and taste preference to unlock
+          a tailored product match plus an instant bundle discount code.
+        </p>
+        <div style="display:grid; gap:10px; font-size:13px; color:#DCD6CA;">
+          <div>&#10003; Personalized AM/PM stack recommendation</div>
+          <div>&#10003; Matched to your exact roast or freeze-dried fruit preference</div>
+          <div>&#10003; Unlocks up to 18% Bundle Savings + Extra 10–15% Code</div>
+        </div>
+      </div>
+
+      <div class="quiz-card-dark">
+        <div id="quizBody">
+          <div class="step-dots" id="stepDots">
+            <span class="step-dot done"></span>
+            <span class="step-dot"></span>
+            <span class="step-dot"></span>
+            <span class="step-dot"></span>
+            <span class="step-dot"></span>
+          </div>
+          <div id="qMeta" style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#F5C396; margin-bottom:8px;"></div>
+          <h3 id="qText" class="serif" style="font-size:25px; font-weight:600; margin-bottom:18px; line-height:1.25;"></h3>
+          <div id="qOpts"></div>
+        </div>
+
+        <div class="quiz-outcome" id="quizOutcome">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:var(--terracotta);">Your Matched Ritual</div>
+          <h3 id="outTitle" class="serif" style="font-size:26px; margin:4px 0 8px;"></h3>
+          <p id="outReason" style="font-size:13.5px; color:var(--muted); margin-bottom:10px;"></p>
+          <p id="outRec" style="font-size:14.5px; font-weight:700; margin-bottom:14px;"></p>
+          <div id="outCode" style="display:inline-block; padding:7px 14px; border-radius:10px; background:var(--forest); color:#fff; font-size:12.5px; font-weight:700;"></div>
+          <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="#bundles" class="btn btn-forest btn-sm">View Matched Bundle</a>
+            <button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Retake Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Product Catalog Shelf (Swipeable on Mobile, Grid on Desktop) -->
+  <section id="catalog" class="section-wrap">
+    <div class="shelf-controls reveal">
+      <div>
+        <div class="kicker">Complete Lineup &bull; 37 SKUs</div>
+        <h2 class="section-title" style="margin-bottom:4px;">Superfoods, Coffee &amp; Ritual Gear</h2>
+        <p style="font-size:14px; color:var(--muted);">Tap roast or fruit variants to customize &bull; Swipe horizontally on mobile</p>
+      </div>
+
+      <div class="seg-tabs" role="tablist">
+        <button class="seg-btn active" data-cat="all" onclick="filterCat('all')">All (16)</button>
+        <button class="seg-btn" data-cat="coffee" onclick="filterCat('coffee')">Mushroom Coffee (4)</button>
+        <button class="seg-btn" data-cat="superfood" onclick="filterCat('superfood')">Superfoods (7)</button>
+        <button class="seg-btn" data-cat="merch" onclick="filterCat('merch')">Gear &amp; Merch (5)</button>
+      </div>
+    </div>
+
+    <div class="catalog-grid reveal" id="catalogGrid"></div>
+
+    <!-- Comparison Matrix -->
+    <div class="matrix-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Key Criteria</th>
+            <th>Ritulite (Coffee &amp; Superfoods)</th>
+            <th>Regular Coffee</th>
+            <th>Standard Greens Powders</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Taste &amp; Daily Adherence</strong></td>
+            <td class="hl-col">&#10003; Organic freeze-dried fruit (0g added sugar) OR pure Original</td>
+            <td>&#10003; Familiar roast flavor</td>
+            <td style="color:#A93226;">&#10005; Often grassy/chalky or heavy stevia aftertaste</td>
+          </tr>
+          <tr>
+            <td><strong>Energy &amp; Focus Profile</strong></td>
+            <td class="hl-col">&#10003; Smooth focus with L-Theanine, adaptogens &amp; mushrooms</td>
+            <td style="color:#A93226;">&#10005; Sharp caffeine spike &amp; afternoon crash</td>
+            <td style="color:#A93226;">&#10005; No coffee/adaptogen energy synergy</td>
+          </tr>
+          <tr>
+            <td><strong>Customization &amp; Savings</strong></td>
+            <td class="hl-col">&#10003; Roast &amp; flavor choices + 20% monthly Save &amp; Bundle deals</td>
+            <td style="color:#A93226;">&#10005; Limited functional blends</td>
+            <td style="color:#A93226;">&#10005; Single flavor rigidity</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. Bundles, SEO Journal & FDA Disclaimer -->
+  <section id="bundles" class="section-wrap" style="padding-top:10px;">
+    <div class="section-intro reveal">
+      <div class="kicker">Bundle Savings &amp; Ingredient Science</div>
+      <h2 class="section-title">Curated Bundles &amp; Wellness Journal</h2>
+    </div>
+
+    <div class="editorial-grid reveal">
+      <div class="ed-card">
+        <span class="kicker">Save 15% – 20%</span>
+        <h3 class="serif" style="font-size:26px;">High-Converting Ritual Bundles</h3>
+        <ul class="ed-list">
+          <li><strong>AM / PM Complete Ritual Bundle (18% OFF):</strong> Daily Edge Coffee + Deep Rest (Blueberry) + Free 25ml Walnut Scoop.</li>
+          <li><strong>Beginner's Fruit Superfood Trio (20% OFF):</strong> Forest Guard (Green Apple) + Cleanse Core (Mango) + Energy Pulse (Blood Orange) + 40oz Tumbler.</li>
+          <li><strong>Smoothie Bowl Aesthetic Kit (15% OFF):</strong> Feminine Glow (Raspberry) + Calm Rose (Strawberry) + Organic Coconut Bowl Set.</li>
+          <li><strong>Active Outdoor Kit (20% OFF):</strong> Forge Performance Coffee + Energy Pulse + Washed Dad Cap + Canvas Tote.</li>
+        </ul>
+      </div>
+
+      <div class="ed-card" id="journal">
+        <span class="kicker" style="background:var(--forest-soft); color:var(--forest);">SEO &amp; Education</span>
+        <h3 class="serif" style="font-size:26px;">Wellness &amp; Ingredient Journal</h3>
+        <ul class="ed-list">
+          <li><strong>"Why Do Greens Powders Taste Like Grass? How Freeze-Dried Fruit Fixes Adherence"</strong><br><span style="font-size:12px; color:var(--muted);">Keywords: best tasting superfood powder, greens without stevia</span></li>
+          <li><strong>"Fruiting Body vs. Mycelium: Choosing Real Mushroom Coffee"</strong><br><span style="font-size:12px; color:var(--muted);">Keywords: fruiting body mushroom coffee, coffee without jitters</span></li>
+          <li><strong>"Magnesium Glycinate, Reishi &amp; L-Theanine for Calm Sleep"</strong><br><span style="font-size:12px; color:var(--muted);">Keywords: calm sleep supplement powder, stress relief adaptogens</span></li>
+          <li><strong>"Psyllium Husk, Probiotics &amp; Gentle Gut Health"</strong><br><span style="font-size:12px; color:var(--muted);">Keywords: daily fiber probiotic powder, gut cleanse superfood</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fda-bar reveal">
+      <strong>*FDA Disclaimer &amp; Storage Compliance:</strong> These statements have not been evaluated by the Food and Drug
+      Administration. These products are not intended to diagnose, treat, cure, or prevent any disease. Store in a cool,
+      dry place away from direct sunlight; keep pouches tightly sealed and best used within 60 days of opening.
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4 class="serif" style="font-size:24px;">Ritulite</h4>
+        <p style="color:#A9A296; line-height:1.65;">
+          Daily rituals, made lighter. Functional mushroom coffee, organic freeze-dried fruit superfoods, and mindful
+          ritual gear for modern US lifestyles.
+        </p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#catalog" onclick="filterCat('coffee')">Functional Mushroom Coffee</a></li>
+          <li><a href="#catalog" onclick="filterCat('superfood')">Superfood Powders</a></li>
+          <li><a href="#bundles">Discount Bundles</a></li>
+          <li><a href="#catalog" onclick="filterCat('merch')">Totes, Caps, Scoops, Bowls &amp; Tumblers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="#quiz">1-Minute Quick Quiz</a></li>
+          <li><a href="#journal">Ingredient Journal</a></li>
+          <li><button style="color:#F5C396; font-weight:700;" onclick="openWheel()">Open Spin-to-Win Wheel &rarr;</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>US Policies</h4>
+        <ul>
+          <li>Free US Shipping $50+</li>
+          <li>30-Day Empty-Bag Guarantee</li>
+          <li>Privacy &bull; Terms &bull; CCPA Opt-Out</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Ritulite. All rights reserved.</span>
+      <span>Next.js + Medusa v2 Headless Architecture</span>
+    </div>
+  </footer>
+
+  <!-- Mobile App-Style Floating Bottom Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Quick Bar">
+    <a href="#taste" class="dock-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span>Why Us</span>
+    </a>
+    <a href="#quiz" class="dock-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>1-Min Quiz</span>
+    </a>
+    <a href="#catalog" class="dock-item cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      <span>Shop 37 SKUs</span>
+    </a>
+    <button class="dock-item" onclick="openWheel()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+      <span>Spin Gift</span>
+    </button>
+  </nav>
+
+  <!-- Slide-out Bag Drawer -->
+  <div class="overlay right" id="bagOverlay" onclick="if(event.target.id==='bagOverlay') toggleCart(false)">
+    <div class="bag-drawer">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 class="serif" style="font-size:26px;">Your Ritual Bag</h3>
+          <button style="font-size:26px;" onclick="toggleCart(false)">&times;</button>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--border); border-radius:14px; padding:12px; margin:14px 0; font-size:12.5px;">
+          <div id="shipMsg">Add <strong>$50.00</strong> more for <strong>FREE US Shipping</strong></div>
+          <div style="height:6px; background:var(--sand); border-radius:999px; margin-top:8px; overflow:hidden;">
+            <div id="shipBar" style="height:100%; width:0%; background:var(--forest); transition:width 0.3s;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bagItems" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px;">
+        <p style="text-align:center; color:var(--muted); font-size:13px; margin-top:44px;">Your ritual bag is empty.</p>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:16px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px; margin-bottom:12px;">
+          <span>Subtotal</span>
+          <span id="bagTotal">$0.00</span>
+        </div>
+        <button class="btn btn-forest" style="width:100%;" onclick="alert('Ready to connect to Medusa /store/carts checkout endpoint!')">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spin-to-Win Wheel Modal -->
+  <div class="overlay center" id="wheelOverlay" onclick="if(event.target.id==='wheelOverlay') closeWheel()">
+    <div class="wheel-modal">
+      <button style="position:absolute; top:14px; right:18px; font-size:24px; color:var(--muted);" onclick="closeWheel()">&times;</button>
+      <div class="kicker" style="margin-bottom:8px;">Welcome Perk Wheel</div>
+      <h3 class="serif" style="font-size:26px;">Spin for a Discount or Free Gift</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:6px;">
+        Rewards: 10% OFF, Free 25ml Scoop ($35+), Free Dad Cap ($50+), Free Tote ($100+), or Free 40oz Tumbler ($135+).
+      </p>
+      <div class="wheel-box">
+        <div class="wheel-needle"></div>
+        <div class="wheel-circle" id="wheelCircle"><div class="wheel-cap">RITULITE</div></div>
+      </div>
+      <input type="email" id="spinEmail" placeholder="Enter your email (e.g. alex@example.com)" style="width:100%; min-height:46px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); margin-bottom:12px; font-size:14px;" />
+      <button class="btn btn-forest" style="width:100%;" onclick="spinNow()">Spin the Wheel Now</button>
+      <div id="spinWin" style="display:none; margin-top:14px; padding:12px; border-radius:12px; background:var(--forest-soft); font-size:13px;"></div>
+    </div>
+  </div>
+
+  <script>
+    /* 1. Interactive Hero Stage Switcher */
+    const stageData = {
+      am: {
+        tag: "300g • 30 Cups", title: "Daily Edge Coffee", sub: "Organic Arabica + Lion's Mane + L-Theanine + Cordyceps", pill: "Medium / Dark Roast",
+        bg: "linear-gradient(180deg, #F6EFE6 0%, #E3D6C4 100%)",
+        specs: [
+          ["~65–75mg Clean Caffeine", "Half the caffeine of regular coffee with L-Theanine calm focus."],
+          ["100% Fruiting-Body Extracts", "Zero mycelium grain fillers, zero artificial gums or sweeteners."],
+          ["Free 25ml Walnut Scoop", "Included automatically on your first monthly subscription box."]
+        ]
+      },
+      fruit: {
+        tag: "340g • 30 Scoops", title: "Forest Guard Greens", sub: "Spirulina + Chlorella + Matcha + Freeze-Dried Green Apple", pill: "0g Added Sugar",
+        bg: "linear-gradient(180deg, #DCECE0 0%, #BBD9C3 100%)",
+        specs: [
+          ["Zero Grassy Aftertaste", "Real organic freeze-dried fruit—no stevia or artificial sweeteners."],
+          ["33–36 kcal Per Scoop", "Only ~2–5 kcal difference between Original and Fruit Infusions."],
+          ["Subscribe & Save 20%", "Monthly delivery with skip, pause, or cancel anytime."]
+        ]
+      },
+      pm: {
+        tag: "340g • 30 Scoops", title: "Deep Rest Wind-Down", sub: "Magnesium Glycinate + Reishi + L-Theanine + Blueberry", pill: "Restorative Sleep",
+        bg: "linear-gradient(180deg, #E2E4F3 0%, #C3C8E6 100%)",
+        specs: [
+          ["Non-Habit-Forming Calm", "Magnesium glycinate, passionflower, chamomile & valerian root."],
+          ["Organic Blueberry Finish", "Naturally soothing evening ritual with zero added sugar."],
+          ["AM / PM Bundle Eligible", "Pair with Daily Edge Coffee to save 18% automatically."]
+        ]
+      }
+    };
+
+    function switchStage(key, btn) {
+      document.querySelectorAll(".stage-tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      const d = stageData[key];
+      document.getElementById("stageContent").innerHTML = `
+        <div class="floating-pouch" style="background:${d.bg};">
+          <div style="font-size:10px; font-weight:700; letter-spacing:1px; color:var(--terracotta); text-transform:uppercase;">${d.tag}</div>
+          <div class="serif" style="font-size:24px; font-weight:700; color:var(--forest); margin:6px 0;">Ritulite</div>
+          <div style="font-weight:700; font-size:15px;">${d.title}</div>
+          <p style="font-size:11.5px; color:var(--muted); margin-top:6px;">${d.sub}</p>
+          <div style="margin-top:12px; display:inline-block; padding:4px 10px; border-radius:999px; background:var(--forest); color:#fff; font-size:11px; font-weight:600;">${d.pill}</div>
+        </div>
+        <div class="stage-specs">
+          ${d.specs.map(s => `<div class="glass-metric"><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("")}
+        </div>
+      `;
+    }
+
+    /* 2. Full 16-Base Product Catalog (37 SKUs) */
+    const products = [
+      { id: "daily-edge", cat: "coffee", title: "Daily Edge Coffee", price: 38, meta: "Energy • Focus • Performance • ~65–75mg caffeine", desc: "Organic Arabica, Lion's Mane, Rhodiola Rosea, L-Theanine, Cordyceps, B-Vitamins, MCT Oil.", variants: ["Medium Roast", "Dark Roast"], sub: "Save 20% ($30.40/mo) + Free 25ml Scoop", bg: "linear-gradient(135deg, #EFE6D8, #DFD0BC)", accent: "#5C4033", type: "pouch" },
+      { id: "forge-coffee", cat: "coffee", title: "Forge Performance Coffee", price: 39, meta: "Strength • Focus • Vitality • ~60–70mg caffeine", desc: "Organic Arabica, Maca, Tongkat Ali, Cordyceps, Panax Ginseng, Zinc Bisglycinate, Ginger & Black Pepper.", variants: ["Medium Roast", "Dark Roast"], sub: "Save 20% ($31.20/mo) • Active Kit Eligible", bg: "linear-gradient(135deg, #E8DFD5, #D4C4B5)", accent: "#3E2C23", type: "pouch" },
+      { id: "reishi-calm", cat: "coffee", title: "Reishi Calm Coffee", price: 38, meta: "Calm • Balance • Replenish • ~70–80mg caffeine", desc: "Organic Arabica, Fruiting-Body Reishi, Ashwagandha, Lion's Mane, L-Theanine, Cinnamon & Black Pepper.", variants: ["Medium Roast", "Dark Roast"], sub: "Save 20% ($30.40/mo) • Low-Jitter Ritual", bg: "linear-gradient(135deg, #F0E4DC, #DFC8B8)", accent: "#7A4932", type: "pouch" },
+      { id: "maca-power", cat: "coffee", title: "Maca Power Coffee", price: 38, meta: "Energy • Endurance • Harmony • ~65–75mg caffeine", desc: "Organic Arabica, Gelatinized Maca, Cinnamon, Cocoa, Cordyceps, Ginger & Black Pepper.", variants: ["Medium Roast", "Dark Roast"], sub: "Save 20% ($30.40/mo) • Cacao-Spice Finish", bg: "linear-gradient(135deg, #ECE0D6, #D8C2B0)", accent: "#6B3E26", type: "pouch" },
+
+      { id: "forest-guard", cat: "superfood", title: "Forest Guard", price: 44, meta: "Daily Greens & Antioxidant Defense • 33–36 kcal", desc: "Spirulina, Chlorella, Wheatgrass, Moringa, Matcha, Turmeric, Ginger, Black Pepper, Inulin, Acerola.", variants: ["Freeze-Dried Green Apple", "Original"], sub: "Save 20% ($35.20/mo) • Zero Grassy Taste", bg: "linear-gradient(135deg, #DCECE0, #BBD9C3)", accent: "#243E31", type: "pouch" },
+      { id: "cleanse-core", cat: "superfood", title: "Cleanse Core", price: 42, meta: "Gentle Gut Reset & Fiber Support • 28–33 kcal", desc: "Psyllium Husk, Inulin/FOS, Ginger, Dandelion Root, Slippery Elm, Heat-Stable Probiotics, Licorice, Lemon.", variants: ["Freeze-Dried Mango", "Original"], sub: "Save 20% ($33.60/mo) • Up to 4.3g Fiber/Scoop", bg: "linear-gradient(135deg, #FBF0D9, #F3DCAA)", accent: "#B87A1E", type: "pouch" },
+      { id: "energy-pulse", cat: "superfood", title: "Energy Pulse", price: 44, meta: "Caffeine-Free Natural Stamina • 33–37 kcal", desc: "Beetroot, Maca, Cordyceps, Ginseng, Rhodiola, Ginger, B-Vitamin Premix, Inulin, Cinnamon & Black Pepper.", variants: ["Freeze-Dried Blood Orange", "Original"], sub: "Save 20% ($35.20/mo) • Pre-Workout & Midday", bg: "linear-gradient(135deg, #FADFD7, #F0B9A8)", accent: "#B5442A", type: "pouch" },
+      { id: "feminine-glow", cat: "superfood", title: "Feminine Glow", price: 45, meta: "Cycle Harmony, Gentle Iron & Radiance • 33–37 kcal", desc: "Maca, Shatavari, Red Clover, Raspberry Leaf, Iron Bisglycinate, Evening Primrose, Ashwagandha, Acerola.", variants: ["Freeze-Dried Raspberry", "Original"], sub: "Save 20% ($36.00/mo) • Chelated Iron", bg: "linear-gradient(135deg, #F8DDE3, #EBB7C3)", accent: "#9E3B55", type: "pouch" },
+      { id: "golden-shield", cat: "superfood", title: "Golden Shield", price: 43, meta: "Immune Resilience & Anti-Inflammatory • 34–38 kcal", desc: "Turmeric, Ginger, Elderberry, Astragalus, Reishi, Acerola Cherry, Zinc Yeast, Inulin, Black Pepper.", variants: ["Freeze-Dried Pineapple", "Original"], sub: "Save 20% ($34.40/mo) • Year-Round Immunity", bg: "linear-gradient(135deg, #FAF1D6, #EFE0A8)", accent: "#9C7B16", type: "pouch" },
+      { id: "calm-rose", cat: "superfood", title: "Calm Rose", price: 44, meta: "Daytime Stress Relief & Composure • 32–36 kcal", desc: "Ashwagandha, Magnesium Citrate, Lemon Balm, Rose Petal, Chamomile, Glycine, Inulin, Acerola, L-Theanine.", variants: ["Freeze-Dried Strawberry", "Original"], sub: "Save 20% ($35.20/mo) • Non-Drowsy Calm", bg: "linear-gradient(135deg, #F9E0E0, #EEBFBF)", accent: "#A84448", type: "pouch" },
+      { id: "deep-rest", cat: "superfood", title: "Deep Rest", price: 45, meta: "Evening Wind-Down & Restorative Sleep • 31–35 kcal", desc: "Ashwagandha, Magnesium Glycinate, Passionflower, Chamomile, Reishi, L-Theanine, Valerian Root, Inulin.", variants: ["Freeze-Dried Blueberry", "Original"], sub: "Save 20% ($36.00/mo) • Restorative Sleep", bg: "linear-gradient(135deg, #E2E4F3, #C3C8E6)", accent: "#3D467A", type: "pouch" },
+
+      { id: "dad-cap", cat: "merch", title: "Vintage Washed Dad Cap", price: 26, meta: "Washed Earthy Mocha Cotton • Adjustable Strap", desc: "Everyday outdoor & morning coffee run cap; unlocked free in spin wheel on $50+ orders.", variants: ["Washed Mocha"], sub: "Free Gift Tier on $50+ Cart via Spin Wheel", bg: "linear-gradient(135deg, #EDE7DF, #DCD2C5)", accent: "#6B584C", type: "gear" },
+      { id: "canvas-tote", cat: "merch", title: "Everyday Ritual Canvas Totes", price: 32, meta: "Heavyweight 16oz Canvas • Gym, Market & Commute", desc: "Bold Slate Blue statement tote & Classic Natural/Forest Green boat tote; unlocked free on $100+ orders.", variants: ["Slate Blue Bold", "Natural / Forest Green"], sub: "Free Gift Tier on $100+ Cart via Spin Wheel", bg: "linear-gradient(135deg, #E4ECEF, #CBDCE3)", accent: "#276670", type: "gear" },
+      { id: "walnut-scoop", cat: "merch", title: "Walnut & Brushed Steel Scoops", price: 16, meta: "Walnut Handle + Brass Collar + 304 Steel", desc: "4ml (14g), 8ml (18g), 25ml standard serving scoop (30g), or Full Trio Set.", variants: ["25ml Standard", "4ml", "8ml", "Trio Set"], sub: "Free 25ml Scoop on $35+ or 1st Subscription", bg: "linear-gradient(135deg, #EFE8DD, #DFD3C0)", accent: "#5D4037", type: "gear" },
+      { id: "coconut-bowl", cat: "merch", title: "Organic Coconut Bowl & Spoon Set", price: 28, meta: "2 Reclaimed Coconut Bowls + 2 Coconut Wood Spoons", desc: "Eco-friendly kraft gift box designed for smoothie bowls, acai bowls, and freeze-dried superfood toppings.", variants: ["2 Bowls + 2 Spoons Set"], sub: "Included in Smoothie Bowl Kit (15% OFF)", bg: "linear-gradient(135deg, #F3E9DE, #E3D1BD)", accent: "#795548", type: "gear" },
+      { id: "tumbler-40oz", cat: "merch", title: "40oz Insulated Ritual Tumbler", price: 38, meta: "Double-Wall Vacuum Stainless Steel • Straw & Handle", desc: "Cupholder-friendly 40oz tumbler in 7 shades matching your superfood & lifestyle palette.", variants: ["Sage Mist", "Blush Rose", "Terracotta", "Cream", "Lavender"], sub: "Free Gift Tier on $135+ or Trio Bundles", bg: "linear-gradient(135deg, #E5EDE8, #CEDED4)", accent: "#243E31", type: "gear" }
+    ];
+
+    const chosen = {};
+    products.forEach(p => chosen[p.id] = p.variants[0]);
+
+    function svgArt(p) {
+      if (p.type === "pouch") {
+        return `<svg width="114" height="138" viewBox="0 0 114 138" fill="none">
+          <rect x="12" y="8" width="90" height="122" rx="15" fill="#FFF" fill-opacity="0.94" stroke="${p.accent}" stroke-width="2"/>
+          <line x1="18" y1="22" x2="96" y2="22" stroke="${p.accent}" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+          <circle cx="57" cy="54" r="18" fill="${p.accent}" fill-opacity="0.13"/>
+          <text x="57" y="58" text-anchor="middle" fill="${p.accent}" font-family="Cormorant Garamond, serif" font-weight="700" font-size="14">Ritulite</text>
+          <rect x="26" y="82" width="62" height="6" rx="3" fill="${p.accent}" fill-opacity="0.75"/>
+          <rect x="34" y="94" width="46" height="4" rx="2" fill="${p.accent}" fill-opacity="0.35"/>
+          <rect x="40" y="110" width="34" height="10" rx="5" fill="${p.accent}"/>
+        </svg>`;
+      }
+      return `<svg width="114" height="138" viewBox="0 0 114 138" fill="none">
+        <circle cx="57" cy="69" r="44" fill="#FFF" fill-opacity="0.9" stroke="${p.accent}" stroke-width="2"/>
+        <circle cx="57" cy="69" r="34" stroke="${p.accent}" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+        <text x="57" y="66" text-anchor="middle" fill="${p.accent}" font-family="Cormorant Garamond, serif" font-weight="700" font-size="14">RITULITE</text>
+        <text x="57" y="82" text-anchor="middle" fill="${p.accent}" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="8.5">RITUAL GEAR</text>
+      </svg>`;
+    }
+
+    function renderGrid() {
+      document.getElementById("catalogGrid").innerHTML = products.map(p => `
+        <article class="sku-card" data-cat="${p.cat}">
+          <div>
+            <div class="sku-art" style="background:${p.bg};">
+              <span class="sku-pill-left">${p.cat}</span>
+              <span class="sku-pill-right">$${p.price}.00</span>
+              ${svgArt(p)}
+            </div>
+            <div class="sku-body">
+              <h3 class="serif" style="font-size:23px;">${p.title}</h3>
+              <div class="sku-meta">${p.meta}</div>
+              <p class="sku-desc">${p.desc}</p>
+              <div class="variant-pills">
+                ${p.variants.map((v, i) => `<button type="button" class="v-pill ${i===0?'selected':''}" onclick="setVar('${p.id}','${v}',this)">${v}</button>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="sku-foot">
+            <div class="sub-strip">${p.sub}</div>
+            <button type="button" class="atc-btn" onclick="addBag('${p.id}')">Add to Bag &bull; $${p.price}</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setVar(id, val, btn) {
+      chosen[id] = val;
+      btn.parentElement.querySelectorAll(".v-pill").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function filterCat(cat) {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      document.querySelectorAll(".sku-card").forEach(c => {
+        c.style.display = (cat === "all" || c.dataset.cat === cat) ? "flex" : "none";
+      });
+    }
+    renderGrid();
+
+    /* 3. Bag Drawer */
+    let bag = [];
+    function toggleCart(show) { document.getElementById("bagOverlay").classList.toggle("open", show); }
+    function addBag(id) {
+      const p = products.find(x => x.id === id);
+      const v = chosen[id];
+      const key = `${id}__${v}`;
+      const hit = bag.find(x => x.key === key);
+      if (hit) hit.qty++; else bag.push({ key, title: p.title, v, price: p.price, qty: 1 });
+      drawBag();
+      toggleCart(true);
+    }
+    function modQty(key, d) {
+      const i = bag.findIndex(x => x.key === key);
+      if (i < 0) return;
+      bag[i].qty += d;
+      if (bag[i].qty <= 0) bag.splice(i, 1);
+      drawBag();
+    }
+    function drawBag() {
+      const qty = bag.reduce((s, x) => s + x.qty, 0);
+      const sum = bag.reduce((s, x) => s + x.price * x.qty, 0);
+      document.getElementById("bagCount").textContent = qty;
+      document.getElementById("bagTotal").textContent = `$${sum.toFixed(2)}`;
+      document.getElementById("shipBar").style.width = `${Math.min(100, (sum / 50) * 100)}%`;
+      document.getElementById("shipMsg").innerHTML = sum >= 50
+        ? `Unlocked <strong>FREE US Shipping!</strong>`
+        : `Add <strong>$${(50 - sum).toFixed(2)}</strong> more for <strong>FREE US Shipping</strong>`;
+      document.getElementById("bagItems").innerHTML = bag.length ? bag.map(x => `
+        <div style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px; display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+          <div><strong>${x.title}</strong><div style="font-size:12px; color:var(--muted);">${x.v} &bull; $${x.price}</div></div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="v-pill" onclick="modQty('${x.key}',-1)">-</button>
+            <strong>${x.qty}</strong>
+            <button class="v-pill" onclick="modQty('${x.key}',1)">+</button>
+          </div>
+        </div>
+      `).join("") : `<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:44px;">Your ritual bag is empty.</p>`;
+    }
+
+    /* 4. Spin Wheel */
+    const perks = [
+      { label: "FREE 25ml Walnut Ritual Scoop", rule: "Unlocked on orders $35+ (Code: SCOOP35)" },
+      { label: "10% OFF Your Entire Order", rule: "Applied at checkout (Code: RITUAL10)" },
+      { label: "FREE Vintage Washed Dad Cap", rule: "Unlocked on orders $50+ (Code: CAP50)" },
+      { label: "FREE Ritulite Canvas Tote Bag", rule: "Unlocked on orders $100+ (Code: TOTE100)" },
+      { label: "15% OFF Multi-Item / Bundle Order", rule: "Valid on 2+ items or bundles (Code: RITUAL15)" },
+      { label: "FREE 40oz Insulated Ritual Tumbler", rule: "Unlocked on orders $135+ (Code: TUMBLER135)" }
+    ];
+    let angle = 0, busy = false;
+    function openWheel() { document.getElementById("wheelOverlay").classList.add("open"); }
+    function closeWheel() { document.getElementById("wheelOverlay").classList.remove("open"); }
+    function spinNow() {
+      if (busy) return;
+      const em = document.getElementById("spinEmail").value.trim();
+      if (!em || !em.includes("@")) { alert("Please enter a valid email address."); return; }
+      busy = true;
+      const idx = Math.floor(Math.random() * perks.length);
+      angle += 1080 + idx * 60 + Math.floor(Math.random() * 28);
+      document.getElementById("wheelCircle").style.transform = `rotate(${angle}deg)`;
+      setTimeout(() => {
+        const win = perks[idx];
+        const el = document.getElementById("spinWin");
+        el.style.display = "block";
+        el.innerHTML = `<strong>You Won: ${win.label}!</strong><br>${win.rule}`;
+        document.getElementById("topRibbon").innerHTML = `UNLOCKED: <span>${win.label}</span> &mdash; ${win.rule}`;
+        busy = false;
+      }, 2250);
+    }
+
+    /* 5. 5-Question Quiz */
+    const qs = [
+      { m: "Step 1 of 5 • Routine & Mental State", q: "How does your typical weekday energy and mental focus feel?", opts: [
+        { t: "Foggy mornings & afternoon crashes — I need clean focus without jitters", g: "focus" },
+        { t: "Stressed, wired, or mentally stretched — I need calm & balance", g: "calm" },
+        { t: "Physically low-stamina or sluggish — I want steady drive", g: "energy" },
+        { t: "Generally steady — I want daily baseline greens & immunity", g: "daily" }
+      ]},
+      { m: "Step 2 of 5 • Diet & Digestion", q: "How would you describe your daily eating habits and gut comfort?", opts: [
+        { t: "Busy meals; occasional bloating or want gentle gut & fiber support", g: "gut" },
+        { t: "Looking for cycle, gentle iron, and glowing skin support", g: "glow" },
+        { t: "Drink coffee daily, but want smoother focus & lower acid/jitters", g: "coffee" },
+        { t: "Want immune & antioxidant backup on busy weeks", g: "immune" }
+      ]},
+      { m: "Step 3 of 5 • Workouts & Movement", q: "How active is your weekly movement or workout routine?", opts: [
+        { t: "Active workouts / training 3+ days a week for stamina", g: "energy" },
+        { t: "Yoga, walking, or light movement — gentle daily rhythm", g: "calm" },
+        { t: "Mostly desk-bound — looking for clean daytime momentum", g: "focus" }
+      ]},
+      { m: "Step 4 of 5 • Sleep & Wind-Down", q: "How is your evening wind-down and sleep quality?", opts: [
+        { t: "Racing thoughts or light sleep — want deeper evening rest", g: "sleep" },
+        { t: "Need daytime stress relief so nights come easier", g: "calm" },
+        { t: "Sleep is fine — my main goal is daytime energy & nutrition", g: "daily" }
+      ]},
+      { m: "Step 5 of 5 • Taste Preference", q: "What is your taste preference for starting your ritual?", opts: [
+        { t: "No grassy/chalky taste — give me real freeze-dried fruit flavor (0g added sugar)", g: "fruit" },
+        { t: "Pure, unflavored botanicals or classic roasted coffee", g: "pure" }
+      ]}
+    ];
+    let step = 0, tags = [];
+    function renderQuiz() {
+      const cur = qs[step];
+      document.querySelectorAll(".step-dot").forEach((d, i) => d.classList.toggle("done", i <= step));
+      document.getElementById("qMeta").textContent = cur.m;
+      document.getElementById("qText").textContent = cur.q;
+      document.getElementById("qOpts").innerHTML = cur.opts.map(o => `
+        <button class="quiz-opt-dark" onclick="pickOpt('${o.g}')"><span>${o.t}</span><span>&rarr;</span></button>
+      `).join("");
+    }
+    function pickOpt(g) {
+      tags.push(g);
+      if (step < qs.length - 1) { step++; renderQuiz(); }
+      else finishQuiz();
+    }
+    function finishQuiz() {
+      document.getElementById("quizBody").style.display = "none";
+      document.getElementById("quizOutcome").style.display = "block";
+      const fruit = tags.includes("fruit");
+      let title = "The AM / PM Focus & Deep Sleep Bundle";
+      let reason = "Based on your daytime focus needs, sleep/stress profile, and taste preference, pairing a balanced morning coffee with an evening superfood delivers steady day-to-night support.";
+      let rec = `Recommended: Daily Edge Coffee (${fruit ? "Medium Roast" : "Dark Roast"}) + Deep Rest (${fruit ? "Freeze-Dried Blueberry" : "Original"}) + 25ml Walnut Scoop.`;
+      let code = "Quiz Perk: 18% Bundle Savings + Extra 10% OFF Code QUIZ10";
+
+      if (tags.includes("gut") || tags.includes("glow")) {
+        const second = tags.includes("glow") ? `Feminine Glow (${fruit ? "Freeze-Dried Raspberry" : "Original"})` : `Forest Guard (${fruit ? "Freeze-Dried Green Apple" : "Original"})`;
+        title = fruit ? "Beginner's Fruity Gut & Glow Starter" : "Daily Gut & Botanical Reset Pairing";
+        reason = "Your answers highlight digestion/cycle support and avoiding unpleasant supplement taste—freeze-dried fruit blends make daily consistency effortless with zero added sugar.";
+        rec = `Recommended: Cleanse Core (${fruit ? "Freeze-Dried Mango" : "Original"}) + ${second} + Organic Coconut Bowl Set.`;
+        code = "Quiz Perk: 15% OFF Bundle + Code QUIZ15";
+      } else if (tags.includes("energy")) {
+        title = "Zero-Crash Stamina & Performance Stack";
+        reason = "Your routine calls for sustained physical stamina and clean focus without harsh caffeine spikes or afternoon crashes.";
+        rec = `Recommended: Forge Performance Coffee (Dark Roast) + Energy Pulse (${fruit ? "Freeze-Dried Blood Orange" : "Original"}).`;
+        code = "Quiz Perk: 18% Bundle Savings + Free Washed Dad Cap on $50+";
+      } else if (!tags.includes("sleep")) {
+        title = "Calm & Balanced Daily Ritual";
+        reason = "Designed to take the edge off busy days while keeping your routine simple, clean, and sustainable.";
+        rec = `Recommended: Reishi Calm Coffee (Medium Roast) + Calm Rose (${fruit ? "Freeze-Dried Strawberry" : "Original"}).`;
+        code = "Quiz Perk: 15% OFF Bundle + 20% OFF Monthly Subscription";
+      }
+      document.getElementById("outTitle").textContent = title;
+      document.getElementById("outReason").textContent = reason;
+      document.getElementById("outRec").textContent = rec;
+      document.getElementById("outCode").textContent = code;
+    }
+    function resetQuiz() {
+      step = 0; tags = [];
+      document.getElementById("quizOutcome").style.display = "none";
+      document.getElementById("quizBody").style.display = "block";
+      renderQuiz();
+    }
+    renderQuiz();
+
+    /* 6. IntersectionObserver Scroll Reveal */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in-view"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
