@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #3a5a40;
+  --forest-deep: #344e41;
+  --terracotta: #588157;
+  --terracotta-deep: #3a5a40;
+  --teal: #588157;
+  --sage: #a3b18a;
+  --cream: #f4f3ee;
+  --sand: #dad7cd;
+  --charcoal: #1e2822;
+  --muted: #525d54;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-teal: var(--teal);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+}
+
+@keyframes dockStrokeDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dock-svg-draw path,
+.dock-svg-draw rect,
+.dock-svg-draw circle,
+.dock-svg-draw line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dockStrokeDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dock-svg-draw :nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.dock-svg-draw :nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.dock-svg-draw :nth-child(4) {
+  animation-delay: 0.18s;
+}

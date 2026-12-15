@@ -1,0 +1,198 @@
+export type CatKey = "all" | "coffee" | "superfood" | "merch";
+
+export interface ProductItem {
+  id: string;
+  cat: Exclude<CatKey, "all">;
+  name: string;
+  badge: string;
+  desc: string;
+  variants: string[];
+  variantIds?: Record<string, string>;
+  variantThumbnails?: Record<string, string>;
+  variantPrices?: Record<string, number>;
+  price: number;
+  accent?: string;
+  bg?: string;
+  thumbnail?: string;
+  images?: string[];
+  categoryHandles?: string[];
+}
+
+export const PRODUCTS: ProductItem[] = [
+  {
+    id: "daily-edge",
+    cat: "coffee",
+    name: "Daily Edge Coffee",
+    badge: "AM Focus",
+    desc: "Organic Arabica + Lion's Mane + Cordyceps + L-Theanine",
+    variants: ["Medium Roast", "Dark Roast"],
+    price: 38,
+    accent: "#3A5A40",
+    bg: "linear-gradient(180deg, #F5EAD8 0%, #EFE1C8 100%)",
+  },
+  {
+    id: "forge-perf",
+    cat: "coffee",
+    name: "Forge Performance Coffee",
+    badge: "Pre-Workout",
+    desc: "Organic Arabica + Cordyceps + Chaga + Beetroot",
+    variants: ["Medium Roast", "Dark Roast"],
+    price: 39,
+    accent: "#344E41",
+    bg: "linear-gradient(180deg, #F5E6DC 0%, #ECD4C4 100%)",
+  },
+  {
+    id: "reishi-calm",
+    cat: "coffee",
+    name: "Reishi Calm Coffee",
+    badge: "Half-Caff",
+    desc: "Smooth Arabica + Reishi + Ashwagandha + Cinnamon",
+    variants: ["Medium Roast", "Dark Roast"],
+    price: 38,
+    accent: "#3A5A40",
+    bg: "linear-gradient(180deg, #F2E7DC 0%, #E7D5C3 100%)",
+  },
+  {
+    id: "maca-power",
+    cat: "coffee",
+    name: "Maca Power Coffee",
+    badge: "Vitality",
+    desc: "Organic Arabica + Gelatinized Maca + Chaga + Cacao",
+    variants: ["Medium Roast", "Dark Roast"],
+    price: 39,
+    accent: "#5A3825",
+    bg: "linear-gradient(180deg, #EFE5DC 0%, #E3D1C3 100%)",
+  },
+  {
+    id: "forest-guard",
+    cat: "superfood",
+    name: "Forest Guard",
+    badge: "Daily Greens",
+    desc: "Spirulina + Chlorella + Wheatgrass + Moringa",
+    variants: ["Green Apple", "Original"],
+    price: 42,
+    accent: "#3A5A40",
+    bg: "linear-gradient(180deg, #E8F2E8 0%, #D5E8D6 100%)",
+  },
+  {
+    id: "cleanse-core",
+    cat: "superfood",
+    name: "Cleanse Core",
+    badge: "Gut & Fiber",
+    desc: "Psyllium Husk + Probiotics + Ginger + Digestive Enzymes",
+    variants: ["Mango", "Original"],
+    price: 40,
+    accent: "#588157",
+    bg: "linear-gradient(180deg, #FBF0DF 0%, #F4DFBF 100%)",
+  },
+  {
+    id: "energy-pulse",
+    cat: "superfood",
+    name: "Energy Pulse",
+    badge: "Cellular",
+    desc: "Organic Beetroot + Matcha + B-Vitamins + Cordyceps",
+    variants: ["Blood Orange", "Original"],
+    price: 42,
+    accent: "#B84A2D",
+    bg: "linear-gradient(180deg, #FCEAE3 0%, #F5D5C8 100%)",
+  },
+  {
+    id: "feminine-glow",
+    cat: "superfood",
+    name: "Feminine Glow",
+    badge: "Skin & Radiance",
+    desc: "Tremella Mushroom + Hibiscus + Vitamin C + Bamboo Silica",
+    variants: ["Raspberry", "Original"],
+    price: 44,
+    accent: "#9E3B55",
+    bg: "linear-gradient(180deg, #F9E5E7 0%, #F2CFD4 100%)",
+  },
+  {
+    id: "golden-shield",
+    cat: "superfood",
+    name: "Golden Shield",
+    badge: "Immunity",
+    desc: "Turmeric Curcumin + Ginger + Turkey Tail + Black Pepper",
+    variants: ["Pineapple", "Original"],
+    price: 41,
+    accent: "#B57E1D",
+    bg: "linear-gradient(180deg, #FCF3D9 0%, #F6E5B6 100%)",
+  },
+  {
+    id: "calm-rose",
+    cat: "superfood",
+    name: "Calm Rose",
+    badge: "Mood Balance",
+    desc: "Rosehips + Ashwagandha + Shatavari + Lemon Balm",
+    variants: ["Strawberry", "Original"],
+    price: 43,
+    accent: "#9E3B55",
+    bg: "linear-gradient(180deg, #F8E8EC 0%, #EED1D9 100%)",
+  },
+  {
+    id: "deep-rest",
+    cat: "superfood",
+    name: "Deep Rest",
+    badge: "PM Sleep",
+    desc: "Magnesium Glycinate + Reishi + L-Theanine + Tart Cherry",
+    variants: ["Blueberry", "Original"],
+    price: 40,
+    accent: "#344E41",
+    bg: "linear-gradient(180deg, #E5EEF0 0%, #D0E1E5 100%)",
+  },
+  {
+    id: "dad-cap",
+    cat: "merch",
+    name: "Vintage Washed Dad Cap",
+    badge: "Apparel",
+    desc: "100% brushed cotton twill with embroidered Ritulite crest",
+    variants: ["Forest Green"],
+    price: 28,
+    accent: "#3A5A40",
+    bg: "linear-gradient(180deg, #ECECE6 0%, #DFE2D9 100%)",
+  },
+  {
+    id: "canvas-tote",
+    cat: "merch",
+    name: "Everyday Ritual Canvas Tote",
+    badge: "Carry",
+    desc: "Heavyweight 14oz organic canvas with interior bottle pocket",
+    variants: ["Natural Sand", "Forest"],
+    price: 26,
+    accent: "#5F5B53",
+    bg: "linear-gradient(180deg, #F4EFE6 0%, #E8DFD0 100%)",
+  },
+  {
+    id: "walnut-scoop",
+    cat: "merch",
+    name: "Walnut & Brushed Steel Scoop",
+    badge: "Dosing",
+    desc: "Precision-weighted walnut handle with laser-etched ml mark",
+    variants: ["25ml Scoop", "4ml / 8ml / 25ml Trio"],
+    price: 18,
+    accent: "#6B4C35",
+    bg: "linear-gradient(180deg, #F2EAE1 0%, #E5D7C7 100%)",
+  },
+  {
+    id: "coconut-bowl",
+    cat: "merch",
+    name: "Organic Coconut Bowl & Spoon",
+    badge: "Tableware",
+    desc: "Hand-polished natural coconut shell for smoothie bowls",
+    variants: ["Bowl + Spoon Set"],
+    price: 24,
+    accent: "#7A5230",
+    bg: "linear-gradient(180deg, #F3EBE3 0%, #E6D8CA 100%)",
+  },
+  {
+    id: "ritual-tumbler",
+    cat: "merch",
+    name: "40oz Insulated Ritual Tumbler",
+    badge: "Hydration",
+    desc: "Double-wall stainless steel keeps iced rituals cold 24h",
+    variants: ["Forest", "Terracotta", "Cream"],
+    price: 36,
+    accent: "#344E41",
+    bg: "linear-gradient(180deg, #E7EFF0 0%, #D5E2E4 100%)",
+  },
+];

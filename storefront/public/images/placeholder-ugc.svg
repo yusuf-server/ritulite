@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none">
+  <defs>
+    <linearGradient id="ugcBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A5A40" />
+      <stop offset="100%" stop-color="#344E41" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="440" fill="url(#ugcBg)" />
+  <circle cx="480" cy="95" r="110" fill="#A3B18A" fill-opacity="0.16" />
+  <circle cx="120" cy="360" r="130" fill="#DAD7CD" fill-opacity="0.1" />
+  <circle cx="300" cy="186" r="46" fill="#F4F3EE" fill-opacity="0.18" stroke="#DAD7CD" stroke-width="2" />
+  <polygon points="290,168 322,186 290,204" fill="#F4F3EE" />
+  <text x="300" y="266" text-anchor="middle" fill="#DAD7CD" font-family="sans-serif" font-size="18" font-weight="600" letter-spacing="2">UGC PHOTO / VIDEO</text>
+  <text x="300" y="294" text-anchor="middle" fill="#A3B18A" font-family="sans-serif" font-size="13">600 × 440 Placeholder</text>
+</svg>

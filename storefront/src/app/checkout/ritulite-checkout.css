@@ -1,0 +1,516 @@
+/* ============================================================
+   Ritulite Checkout — Shopify Checkout Two-Column Layout
+   ============================================================ */
+
+.ck-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: var(--charcoal);
+}
+
+/* Distraction-Free Top Bar */
+.ck-topbar {
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.ck-topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ck-brand {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1;
+}
+
+.ck-bag-link {
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Mobile Collapsible Order Summary Bar */
+.ck-mobile-summary-bar {
+  display: none;
+  background: #f4f3ee;
+  border-bottom: 1px solid var(--border);
+}
+
+.ck-mobile-summary-toggle {
+  width: 100%;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.ck-mobile-summary-panel {
+  padding: 0 18px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* 2-Column Split Grid */
+.ck-main-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ck-left-col {
+  padding: 32px 44px 48px 24px;
+  background: #ffffff;
+}
+
+.ck-right-col {
+  padding: 32px 24px 48px 40px;
+  background: #f4f3ee;
+  border-left: 1px solid var(--border);
+}
+
+.ck-right-sticky {
+  position: sticky;
+  top: 28px;
+}
+
+/* Express Checkout */
+.ck-express-box {
+  margin-bottom: 24px;
+}
+
+.ck-express-label {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.ck-express-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ck-express-btn {
+  height: 44px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.18s ease;
+}
+
+.ck-express-btn:hover {
+  opacity: 0.9;
+}
+
+.ck-express-shop {
+  background: var(--forest);
+  color: #ffffff;
+}
+
+.ck-express-apple {
+  background: #1e2822;
+  color: #ffffff;
+}
+
+.ck-express-gpay {
+  background: #f4f3ee;
+  color: var(--charcoal);
+  border: 1px solid var(--border);
+}
+
+.ck-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.ck-or-divider::before,
+.ck-or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Form Sections */
+.ck-section {
+  margin-bottom: 26px;
+}
+
+.ck-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ck-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin: 0;
+}
+
+.ck-section-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ck-field-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ck-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ck-row-3 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  gap: 12px;
+}
+
+.ck-input,
+.ck-select {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(30, 40, 34, 0.22);
+  background: #ffffff;
+  font-size: 14px;
+  color: var(--charcoal);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ck-input:focus,
+.ck-select:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 2px rgba(58, 90, 64, 0.16);
+}
+
+.ck-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+
+.ck-checkbox-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--forest);
+}
+
+/* Radio Option Cards (Shipping & Payment) */
+.ck-option-box {
+  border: 1px solid rgba(30, 40, 34, 0.22);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.ck-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.ck-option-row + .ck-option-row {
+  border-top: 1px solid var(--border);
+}
+
+.ck-option-row:first-child {
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+}
+
+.ck-option-row:last-child {
+  border-bottom-left-radius: 9px;
+  border-bottom-right-radius: 9px;
+}
+
+.ck-option-row.selected {
+  background: var(--forest-soft);
+  box-shadow: inset 0 0 0 1.5px var(--forest);
+}
+
+.ck-option-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ck-radio-circle {
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sage);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ck-option-row.selected .ck-radio-circle {
+  border-color: var(--forest);
+}
+
+.ck-radio-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.ck-option-row.selected .ck-radio-dot {
+  background: var(--forest);
+}
+
+.ck-card-panel {
+  padding: 16px;
+  background: #f9f8f5;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ck-pay-btn {
+  width: 100%;
+  height: 54px;
+  border-radius: 10px;
+  background: var(--forest);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-top: 6px;
+}
+
+.ck-pay-btn:hover {
+  background: var(--forest-deep);
+}
+
+.ck-footer-links {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Right Summary Column */
+.ck-summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.ck-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ck-thumb-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ck-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+  display: block;
+}
+
+.ck-qty-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--forest-deep);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ck-item-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.ck-item-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.3;
+}
+
+.ck-item-var {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ck-item-price {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--charcoal);
+  white-space: nowrap;
+}
+
+.ck-discount-form {
+  display: flex;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ck-discount-btn {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--sand);
+  color: var(--forest-deep);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ck-cost-lines {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ck-cost-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--charcoal);
+}
+
+.ck-cost-total {
+  padding-top: 14px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ck-currency-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.ck-success-box {
+  max-width: 560px;
+  margin: 56px auto;
+  padding: 36px 28px;
+  border-radius: 20px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .ck-mobile-summary-bar {
+    display: block;
+  }
+
+  .ck-main-split {
+    grid-template-columns: 1fr;
+  }
+
+  .ck-right-col {
+    display: none;
+  }
+
+  .ck-left-col {
+    padding: 24px 18px 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ck-topbar-inner {
+    padding: 14px 16px;
+  }
+
+  .ck-express-btns {
+    grid-template-columns: 1fr;
+  }
+
+  .ck-row-2,
+  .ck-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
