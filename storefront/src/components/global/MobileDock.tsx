@@ -1,13 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 
+const emptySubscribe = () => () => {};
+
 export function MobileDock() {
   const pathname = usePathname();
   const { itemCount } = useCart();
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   // Hide bottom dock on distraction-free checkout page
   if (pathname?.startsWith("/checkout")) return null;
@@ -125,7 +132,7 @@ export function MobileDock() {
                 <line pathLength={100} x1="3" y1="6" x2="21" y2="6" />
                 <path pathLength={100} d="M16 10a4 4 0 0 1-8 0" />
               </svg>
-              {itemCount > 0 && (
+              {isClient && itemCount > 0 && (
                 <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#588157] text-white text-[10px] font-bold flex items-center justify-center shadow">
                   {itemCount}
                 </span>

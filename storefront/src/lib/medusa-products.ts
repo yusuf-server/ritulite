@@ -298,7 +298,15 @@ export async function fetchMedusaCatalog(): Promise<{
       fields: "*categories,*tags,*images,*variants.calculated_price,*variants.prices,+metadata,+variants.metadata",
     })) as { products?: MedusaProductLike[] };
 
-    const rawProducts = res?.products || [];
+    const rawProducts = (res?.products || []).filter((mp) => {
+      const hiddenMeta =
+        mp.metadata?.hide_in_shop === true ||
+        mp.metadata?.hide_in_shop === "true";
+      const hiddenTag = (mp.tags || []).some(
+        (t) => (t.value || "").trim().toLowerCase() === "hide-in-shop"
+      );
+      return !hiddenMeta && !hiddenTag;
+    });
     const products = rawProducts.map(mapMedusaProductToItem);
 
     const catMap = new Map<string, string>();
