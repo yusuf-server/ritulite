@@ -1,4 +1,5 @@
 import type { ProductItem } from "./products";
+import type { CoffeeStoryData } from "./coffee-story";
 
 export interface PdpFactRow {
   label: string;
@@ -74,6 +75,8 @@ export interface PdpStoryData {
   splitCallouts: string[];
   showComparison: boolean;
   compareTitle: string;
+  compareRituliteImage?: string;
+  compareOtherImage?: string;
   compareRows: PdpCompareRow[];
   compareTotal: string;
   stepsTitle: string;
@@ -96,6 +99,7 @@ export interface PdpDetails {
   facts: PdpFactRow[];
   prep: string;
   story: PdpStoryData;
+  coffeeStory?: CoffeeStoryData;
 }
 
 const COFFEE_STORY: PdpStoryData = {

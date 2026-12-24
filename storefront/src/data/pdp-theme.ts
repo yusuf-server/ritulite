@@ -102,3 +102,72 @@ export function getSuperfoodThemeVars(
     "--pdp-ring-track": t.band,
   } as CSSProperties;
 }
+
+const COFFEE_THEMES: Record<string, SuperfoodTheme> = {
+  "maca-power": {
+    base: "#F2E3D5",
+    deep: "#3B2418",
+    deepest: "#28170E",
+    soft: "#F7EFE7",
+    band: "#F2E3D5",
+    border: "rgba(59, 36, 24, 0.22)",
+    btnText: "#3B2418",
+  },
+  "forge-perf": {
+    base: "#1A0F0E",
+    deep: "#1A0F0E",
+    deepest: "#0E0707",
+    soft: "#EDE8E6",
+    band: "#EAE2DA",
+    border: "rgba(26, 15, 14, 0.24)",
+    btnText: "#F5EDE4",
+  },
+  "reishi-calm": {
+    base: "#2E1815",
+    deep: "#2E1815",
+    deepest: "#1E0E0C",
+    soft: "#F2EAE7",
+    band: "#EDE2DC",
+    border: "rgba(46, 24, 21, 0.24)",
+    btnText: "#F5EDE4",
+  },
+  "daily-edge": {
+    base: "#4A231B",
+    deep: "#4A231B",
+    deepest: "#321510",
+    soft: "#F5EBE8",
+    band: "#EFE2DD",
+    border: "rgba(74, 35, 27, 0.24)",
+    btnText: "#F5EDE4",
+  },
+};
+
+export function getCoffeeThemeVars(
+  productId: string
+): CSSProperties | undefined {
+  const matchedKey = Object.keys(COFFEE_THEMES).find(
+    (key) => productId === key || productId.startsWith(key)
+  );
+  if (!matchedKey) return undefined;
+
+  const t = COFFEE_THEMES[matchedKey];
+  const isLightPouch = matchedKey === "maca-power";
+
+  return {
+    "--forest": t.deep,
+    "--forest-deep": t.deepest,
+    "--forest-soft": t.soft,
+    "--terracotta": t.deep,
+    "--sand": t.band,
+    "--sage": isLightPouch ? "#C4A387" : t.deep,
+    "--border": t.border,
+    "--pdp-btn-bg": t.base,
+    "--pdp-btn-hover": t.deepest,
+    "--pdp-btn-ink": t.btnText,
+    "--coffee-band": t.band,
+    "--coffee-accent": t.deep,
+    "--coffee-accent-deep": t.deepest,
+    "--coffee-soft": t.soft,
+    "--coffee-ink": isLightPouch ? "#F5EDE4" : t.btnText,
+  } as CSSProperties;
+}

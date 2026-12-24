@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import type { ProductItem } from "@/data/products";
 import type { PdpStoryData } from "@/data/pdp-details";
+import { PdpComparisonTable } from "./PdpComparisonTable";
 
 interface Props {
   product: ProductItem;
@@ -464,37 +465,15 @@ export function ProductStorySections({
               </p>
             </div>
 
-            <div className="pdp-compare-table-wrap">
-              <table className="pdp-compare-table">
-                <thead>
-                  <tr>
-                    <th>Key Ingredients</th>
-                    <th className="pdp-compare-highlight">Ritulite</th>
-                    <th>Bought Separately</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {story.compareRows.map((row) => (
-                    <tr key={row.ingredient}>
-                      <td>{row.ingredient}</td>
-                      <td className="pdp-compare-highlight">
-                        <span className="pdp-compare-check">&#10003;</span>
-                      </td>
-                      <td className="pdp-compare-muted">{row.comparePrice}</td>
-                    </tr>
-                  ))}
-                  <tr className="pdp-compare-total-row">
-                    <td>Monthly Total</td>
-                    <td className="pdp-compare-highlight">
-                      <strong>{primaryPriceLabel}</strong>
-                    </td>
-                    <td className="pdp-compare-muted">
-                      <s>{story.compareTotal}</s>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <PdpComparisonTable
+              mode="superfood"
+              productName={product.name}
+              rituliteImage={story.compareRituliteImage || product.thumbnail}
+              otherImage={story.compareOtherImage}
+              rows={story.compareRows}
+              primaryPriceLabel={primaryPriceLabel}
+              compareTotal={story.compareTotal}
+            />
           </div>
         </section>
       )}

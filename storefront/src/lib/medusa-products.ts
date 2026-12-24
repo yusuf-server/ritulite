@@ -5,6 +5,7 @@ import {
   type PdpDetails,
   type PdpStoryData,
 } from "@/data/pdp-details";
+import { mergeCoffeeStory, type CoffeeStoryData } from "@/data/coffee-story";
 
 interface MedusaCategoryLike {
   handle?: string;
@@ -243,6 +244,15 @@ export function mergeMedusaPdpDetails(
   const factsOverride =
     parseJsonOrValue<PdpDetails["facts"]>(metadata.facts);
 
+  const compareRituliteImageOverride =
+    (typeof metadata.compare_ritulite_image === "string" &&
+      metadata.compare_ritulite_image) ||
+    "";
+  const compareOtherImageOverride =
+    (typeof metadata.compare_other_image === "string" &&
+      metadata.compare_other_image) ||
+    "";
+
   const mergedStory: PdpStoryData = {
     ...base.story,
     ...pdpStoryOverride,
@@ -252,10 +262,89 @@ export function mergeMedusaPdpDetails(
     ...(testimonialsOverride ? { testimonials: testimonialsOverride } : {}),
     ...(timelineOverride ? { timelineCards: timelineOverride } : {}),
     ...(compareRowsOverride ? { compareRows: compareRowsOverride } : {}),
+    ...(compareRituliteImageOverride
+      ? { compareRituliteImage: compareRituliteImageOverride }
+      : {}),
+    ...(compareOtherImageOverride
+      ? { compareOtherImage: compareOtherImageOverride }
+      : {}),
     ...(stepsOverride ? { steps: stepsOverride } : {}),
     ...(statsOverride ? { stats: statsOverride } : {}),
     ...(faqsOverride ? { faqs: faqsOverride } : {}),
   };
+
+  const coffeeStoryOverride = parseJsonOrValue<Partial<CoffeeStoryData>>(
+    metadata.coffee_story
+  );
+  const flatlayOverride =
+    (typeof metadata.coffee_flatlay_image === "string" &&
+      metadata.coffee_flatlay_image) ||
+    (typeof metadata.flatlay_image === "string" && metadata.flatlay_image) ||
+    "";
+  const coffeeBeanOverride =
+    (typeof metadata.coffee_bean_image === "string" &&
+      metadata.coffee_bean_image) ||
+    "";
+  const whyImageOverride =
+    (typeof metadata.coffee_why_image === "string" &&
+      metadata.coffee_why_image) ||
+    (typeof metadata.why_image === "string" && metadata.why_image) ||
+    "";
+  const compareLeftImageOverride =
+    (typeof metadata.coffee_compare_left_image === "string" &&
+      metadata.coffee_compare_left_image) ||
+    "";
+  const compareRightImageOverride =
+    (typeof metadata.coffee_compare_right_image === "string" &&
+      metadata.coffee_compare_right_image) ||
+    "";
+
+  const hasCoffeeStoryOverrides =
+    Boolean(coffeeStoryOverride) ||
+    Boolean(flatlayOverride) ||
+    Boolean(coffeeBeanOverride) ||
+    Boolean(whyImageOverride) ||
+    Boolean(compareLeftImageOverride) ||
+    Boolean(compareRightImageOverride);
+
+  const mergedCoffeeStory = hasCoffeeStoryOverrides
+    ? mergeCoffeeStory(
+        {
+          ...(coffeeStoryOverride || {}),
+          ...(coffeeBeanOverride ? { bean_image: coffeeBeanOverride } : {}),
+          ...(flatlayOverride
+            ? {
+                whats_inside: {
+                  ...(coffeeStoryOverride?.whats_inside || {}),
+                  flatlay_image: flatlayOverride,
+                } as CoffeeStoryData["whats_inside"],
+              }
+            : {}),
+          ...(whyImageOverride
+            ? {
+                why_works: {
+                  ...(coffeeStoryOverride?.why_works || {}),
+                  image: whyImageOverride,
+                } as CoffeeStoryData["why_works"],
+              }
+            : {}),
+          ...(compareLeftImageOverride || compareRightImageOverride
+            ? {
+                comparison: {
+                  ...(coffeeStoryOverride?.comparison || {}),
+                  ...(compareLeftImageOverride
+                    ? { left_image: compareLeftImageOverride }
+                    : {}),
+                  ...(compareRightImageOverride
+                    ? { right_image: compareRightImageOverride }
+                    : {}),
+                } as CoffeeStoryData["comparison"],
+              }
+            : {}),
+        },
+        product.id
+      )
+    : undefined;
 
   return {
     ...base,
@@ -278,6 +367,7 @@ export function mergeMedusaPdpDetails(
       base.ingredients,
     facts: factsOverride || base.facts,
     story: mergedStory,
+    ...(mergedCoffeeStory ? { coffeeStory: mergedCoffeeStory } : {}),
   };
 }
 

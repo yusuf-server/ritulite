@@ -1704,6 +1704,239 @@
   font-size: 15px;
 }
 
+/* Editorial 3-Column Comparison Table with Top Images */
+.pdp-cmp-editorial-wrap {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pdp-cmp-editorial {
+  width: 100%;
+  min-width: 0 !important;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+  background: transparent;
+}
+
+.pdp-cmp-editorial thead,
+.pdp-cmp-editorial thead tr,
+.pdp-cmp-editorial tbody tr {
+  background: transparent !important;
+}
+
+.pdp-cmp-editorial th:not(.pdp-cmp-dark-col),
+.pdp-cmp-editorial td:not(.pdp-cmp-dark-col) {
+  background: transparent !important;
+}
+
+.pdp-cmp-editorial th,
+.pdp-cmp-editorial td {
+  padding: 17px 20px;
+  text-align: left;
+  border-bottom: 1px solid rgba(30, 40, 34, 0.14);
+  vertical-align: middle;
+}
+
+.pdp-cmp-editorial th:not(:first-child),
+.pdp-cmp-editorial td:not(:first-child) {
+  text-align: center;
+  width: 31%;
+}
+
+.pdp-cmp-media-row th {
+  border-bottom: none !important;
+  padding: 18px 16px 8px;
+  vertical-align: bottom;
+}
+
+.pdp-cmp-head-row th {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--charcoal);
+  padding-top: 8px;
+  padding-bottom: 18px;
+}
+
+.pdp-cmp-dark-col {
+  background: var(--coffee-accent-dark, var(--forest-deep));
+  color: #ffffff !important;
+}
+
+.pdp-cmp-head-row .pdp-cmp-dark-col {
+  color: #ffffff !important;
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+
+.pdp-cmp-editorial tbody .pdp-cmp-dark-col {
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+
+.pdp-cmp-dark-top {
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+.pdp-cmp-dark-bottom {
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.pdp-cmp-img-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 86px;
+}
+
+.pdp-cmp-img-slot img {
+  max-height: 86px;
+  max-width: 130px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.pdp-cmp-badge-fallback {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pdp-cmp-kraft-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdp-cmp-kraft-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pdp-cmp-editorial tbody tr td:first-child {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.pdp-cmp-circle-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--coffee-accent-dark, var(--forest-deep));
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.pdp-cmp-circle-cross {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--coffee-accent-dark, var(--forest-deep));
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pdp-cmp-price-txt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pdp-cmp-foot-row td {
+  border-bottom: none;
+  padding-top: 18px;
+  padding-bottom: 20px;
+}
+
+.pdp-cmp-foot-highlight {
+  display: inline-block;
+  max-width: 200px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.pdp-cmp-foot-muted {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .pdp-cmp-editorial th,
+  .pdp-cmp-editorial td {
+    padding: 12px 8px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .pdp-cmp-editorial th:first-child,
+  .pdp-cmp-editorial td:first-child {
+    width: 36%;
+  }
+
+  .pdp-cmp-editorial th:nth-child(2),
+  .pdp-cmp-editorial td:nth-child(2) {
+    width: 35%;
+  }
+
+  .pdp-cmp-editorial th:nth-child(3),
+  .pdp-cmp-editorial td:nth-child(3) {
+    width: 29%;
+  }
+
+  .pdp-cmp-head-row th {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .pdp-cmp-editorial tbody tr td:first-child {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .pdp-cmp-img-slot {
+    min-height: 56px;
+  }
+
+  .pdp-cmp-img-slot img {
+    max-height: 56px;
+    max-width: 78px;
+  }
+
+  .pdp-cmp-foot-highlight,
+  .pdp-cmp-foot-muted,
+  .pdp-cmp-price-txt {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+}
+
 /* 7. 3-Step Preparation Grid */
 .pdp-steps-grid {
   display: grid;

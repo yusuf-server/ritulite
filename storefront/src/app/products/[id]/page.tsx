@@ -8,9 +8,14 @@ import "./ritulite-pdp.css";
 import { SiteHeader } from "@/components/global/SiteHeader";
 import { SiteFooter } from "@/components/global/SiteFooter";
 import { ProductStorySections } from "@/components/pdp/ProductStorySections";
+import { CoffeeStorySections } from "@/components/pdp/CoffeeStorySections";
+import { getCoffeeStoryByProductId } from "@/data/coffee-story";
 import { PRODUCTS, type ProductItem } from "@/data/products";
 import { getPdpDetails, type PdpDetails } from "@/data/pdp-details";
-import { getSuperfoodThemeVars } from "@/data/pdp-theme";
+import {
+  getSuperfoodThemeVars,
+  getCoffeeThemeVars,
+} from "@/data/pdp-theme";
 import { fetchMedusaProductByHandle } from "@/lib/medusa-products";
 import { useCart } from "@/context/CartContext";
 
@@ -297,7 +302,11 @@ function ProductDetailContent() {
       : getPdpDetails(localProduct);
   const isConsumable = product.cat !== "merch";
   const themeVars =
-    product.cat === "superfood" ? getSuperfoodThemeVars(product.id) : undefined;
+    product.cat === "superfood"
+      ? getSuperfoodThemeVars(product.id)
+      : product.cat === "coffee"
+        ? getCoffeeThemeVars(product.id)
+        : undefined;
 
   const [selectedVariant, setSelectedVariant] = useState<string>(
     product.variants[0]
@@ -887,6 +896,17 @@ function ProductDetailContent() {
           product={product}
           story={details.story}
           onAddPrimary={handleAddToBag}
+          primaryPriceLabel={`$${unitPrice.toFixed(2)}`}
+        />
+      )}
+
+      {product.cat === "coffee" && (
+        <CoffeeStorySections
+          story={details.coffeeStory || getCoffeeStoryByProductId(product.id)}
+          pdpStory={details.story}
+          productTitle={product.name}
+          productThumbnail={product.thumbnail}
+          accent={product.accent}
           primaryPriceLabel={`$${unitPrice.toFixed(2)}`}
         />
       )}
