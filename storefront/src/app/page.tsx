@@ -8,6 +8,13 @@ import { SiteHeader } from "@/components/global/SiteHeader";
 import { SiteFooter } from "@/components/global/SiteFooter";
 import { DEFAULT_HOME_CONFIG, type HomeConfig } from "@/data/home-default";
 import { fetchMedusaHomepage } from "@/lib/medusa-home";
+import { PRODUCTS, type ProductItem } from "@/data/products";
+import { fetchMedusaCatalog } from "@/lib/medusa-products";
+import {
+  RITULITE_QUIZ_QUESTIONS,
+  matchQuizProduct,
+  type QuizAnswers,
+} from "@/data/quiz-engine";
 
 function BenefitIcon({ icon }: { icon: string }) {
   switch (icon) {
@@ -43,8 +50,13 @@ function BenefitIcon({ icon }: { icon: string }) {
 export default function HomePage() {
   const { addItem, applyPromo } = useCart();
   const [home, setHome] = useState<HomeConfig>(DEFAULT_HOME_CONFIG);
+  const [catalogProducts, setCatalogProducts] = useState<ProductItem[]>(PRODUCTS);
   const [quizStep, setQuizStep] = useState(0);
+  const [quizAnswers, setQuizAnswers] = useState<QuizAnswers>({ q4: [], q8: [] });
   const [quizDone, setQuizDone] = useState(false);
+  const [quizSelectedVariant, setQuizSelectedVariant] = useState<string | null>(
+    null
+  );
   const [playingId, setPlayingId] = useState<string | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
@@ -52,6 +64,11 @@ export default function HomePage() {
     let active = true;
     fetchMedusaHomepage().then((data) => {
       if (active) setHome(data);
+    });
+    fetchMedusaCatalog().then(({ products }) => {
+      if (active && products.length > 0) {
+        setCatalogProducts(products);
+      }
     });
     return () => {
       active = false;
@@ -84,10 +101,10 @@ export default function HomePage() {
     setPlayingId(id);
   };
 
-  const quizQuestions = home.quiz_section.questions;
+  const quizQuestions = RITULITE_QUIZ_QUESTIONS;
   const currentQuestion = quizQuestions[quizStep] || quizQuestions[0];
 
-  const handleQuizOpt = () => {
+  const advanceQuizStep = () => {
     if (quizStep < quizQuestions.length - 1) {
       setQuizStep((s) => s + 1);
     } else {
@@ -95,6 +112,68 @@ export default function HomePage() {
       applyPromo(home.quiz_section.outcome.promo_code || "QUIZ15");
     }
   };
+
+  const handleSelectQuizOption = (optionId: string) => {
+    const qId = currentQuestion.id;
+
+    if (currentQuestion.type === "single") {
+      setQuizAnswers((prev) => ({ ...prev, [qId]: optionId }));
+      advanceQuizStep();
+      return;
+    }
+
+    const maxSel = currentQuestion.maxSelections || 2;
+    setQuizAnswers((prev) => {
+      const currentArr = prev[qId] as string[];
+      if (currentArr.includes(optionId)) {
+        return { ...prev, [qId]: currentArr.filter((id) => id !== optionId) };
+      }
+      if (currentArr.length >= maxSel) {
+        return { ...prev, [qId]: [...currentArr.slice(1), optionId] };
+      }
+      return { ...prev, [qId]: [...currentArr, optionId] };
+    });
+  };
+
+  const matchedRule = matchQuizProduct(quizAnswers);
+  const matchedCatalogProduct =
+    catalogProducts.find(
+      (p) =>
+        p.id === matchedRule.productKey ||
+        p.id.startsWith(matchedRule.productKey)
+    ) ||
+    PRODUCTS.find(
+      (p) =>
+        p.id === matchedRule.productKey ||
+        p.id.startsWith(matchedRule.productKey)
+    ) ||
+    PRODUCTS[0];
+  const matchedDefaultVariant =
+    (quizAnswers.q3 === "A"
+      ? matchedCatalogProduct.variants.find(
+          (v) => v.toLowerCase() !== "original"
+        )
+      : quizAnswers.q3 === "B"
+        ? matchedCatalogProduct.variants.find(
+            (v) => v.toLowerCase() === "original"
+          )
+        : undefined) ||
+    matchedCatalogProduct.variants[0] ||
+    "Standard";
+
+  const matchedVariant =
+    quizSelectedVariant &&
+    matchedCatalogProduct.variants.includes(quizSelectedVariant)
+      ? quizSelectedVariant
+      : matchedDefaultVariant;
+  const matchedPrice =
+    matchedCatalogProduct.variantPrices?.[matchedVariant] ??
+    matchedCatalogProduct.price;
+  const matchedVariantId =
+    matchedCatalogProduct.variantIds?.[matchedVariant];
+  const matchedThumb =
+    matchedCatalogProduct.variantThumbnails?.[matchedVariant] ||
+    matchedCatalogProduct.thumbnail;
 
   const heroImageCss = home.hero.hero_image
     ? `url("${home.hero.hero_image}")`
@@ -338,9 +417,9 @@ export default function HomePage() {
             {!quizDone && currentQuestion ? (
               <div>
                 <div className="step-dots">
-                  {quizQuestions.map((_, i) => (
+                  {quizQuestions.map((qItem, i) => (
                     <span
-                      key={i}
+                      key={qItem.id}
                       className={`step-dot ${i <= quizStep ? "done" : ""}`}
                     />
                   ))}
@@ -355,31 +434,85 @@ export default function HomePage() {
                     marginBottom: "8px",
                   }}
                 >
-                  {currentQuestion.meta}
+                  Step {quizStep + 1} of {quizQuestions.length} &bull;{" "}
+                  {currentQuestion.type === "ranking"
+                    ? "Rank Top 2"
+                    : currentQuestion.type === "multiple"
+                      ? "Select Up to 2"
+                      : "Single Choice"}
                 </div>
                 <h3
                   className="serif"
                   style={{
-                    fontSize: "25px",
+                    fontSize: "24px",
                     fontWeight: 600,
-                    marginBottom: "18px",
+                    marginBottom: "16px",
                     lineHeight: 1.25,
                   }}
                 >
-                  {currentQuestion.q}
+                  {currentQuestion.question}
                 </h3>
                 <div>
-                  {currentQuestion.opts.map((opt) => (
-                    <button
-                      key={opt}
-                      className="quiz-opt-dark"
-                      onClick={handleQuizOpt}
-                    >
-                      <span>{opt}</span>
-                      <span>&rarr;</span>
-                    </button>
-                  ))}
+                  {currentQuestion.options.map((opt) => {
+                    const qId = currentQuestion.id;
+                    const arrVal =
+                      currentQuestion.type === "single"
+                        ? []
+                        : (quizAnswers[qId] as string[]);
+                    const isSelected =
+                      currentQuestion.type === "single"
+                        ? quizAnswers[qId] === opt.id
+                        : arrVal.includes(opt.id);
+                    const rankIndex =
+                      currentQuestion.type === "ranking"
+                        ? arrVal.indexOf(opt.id)
+                        : -1;
+
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className={`quiz-opt-dark ${isSelected ? "selected" : ""}`}
+                        onClick={() => handleSelectQuizOption(opt.id)}
+                      >
+                        <span>{opt.label}</span>
+                        {currentQuestion.type === "ranking" && rankIndex >= 0 ? (
+                          <span className="quiz-rank-badge">#{rankIndex + 1}</span>
+                        ) : currentQuestion.type === "multiple" && isSelected ? (
+                          <span className="quiz-rank-badge">&#10003;</span>
+                        ) : (
+                          <span>&rarr;</span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
+
+                {(quizStep > 0 || currentQuestion.type !== "single") && (
+                  <div className="quiz-nav-row">
+                    {quizStep > 0 && (
+                      <button
+                        type="button"
+                        className="quiz-back-btn"
+                        onClick={() => setQuizStep((s) => Math.max(0, s - 1))}
+                      >
+                        &larr; Back
+                      </button>
+                    )}
+                    {currentQuestion.type !== "single" && (
+                      <button
+                        type="button"
+                        className="quiz-next-btn"
+                        disabled={(quizAnswers[currentQuestion.id] as string[]).length === 0}
+                        onClick={advanceQuizStep}
+                      >
+                        {quizStep === quizQuestions.length - 1
+                          ? "See My Ritual →"
+                          : "Continue →"}
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
             ) : (
               <div className="quiz-outcome" style={{ display: "block" }}>
@@ -396,28 +529,70 @@ export default function HomePage() {
                 </div>
                 <h3
                   className="serif"
-                  style={{ fontSize: "26px", margin: "4px 0 8px" }}
+                  style={{ fontSize: "26px", margin: "4px 0 6px" }}
                 >
-                  {home.quiz_section.outcome.title}
+                  {matchedRule.name}
                 </h3>
                 <p
                   style={{
                     fontSize: "13.5px",
                     color: "var(--muted)",
-                    marginBottom: "10px",
+                    marginBottom: "8px",
                   }}
                 >
-                  {home.quiz_section.outcome.description}
+                  {matchedRule.tagline}
                 </p>
-                <p
-                  style={{
-                    fontSize: "14.5px",
-                    fontWeight: 700,
-                    marginBottom: "14px",
-                  }}
-                >
-                  {home.quiz_section.outcome.recommended_text}
-                </p>
+
+                <div className="quiz-result-product">
+                  {matchedThumb && (
+                    <img
+                      src={matchedThumb}
+                      alt={matchedCatalogProduct.name}
+                      className="quiz-result-thumb"
+                    />
+                  )}
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        fontSize: "14px",
+                        fontWeight: 700,
+                        color: "var(--charcoal)",
+                      }}
+                    >
+                      {matchedCatalogProduct.name}
+                    </div>
+                    <div style={{ fontSize: "12px", color: "var(--muted)" }}>
+                      {matchedVariant} &bull; ${matchedPrice}
+                    </div>
+                  </div>
+                </div>
+
+                {matchedCatalogProduct.variants.length > 0 && (
+                  <div className="quiz-variant-picker">
+                    <span className="quiz-variant-label">
+                      {matchedCatalogProduct.cat === "coffee"
+                        ? "Select Roast:"
+                        : matchedCatalogProduct.cat === "superfood"
+                          ? "Select Flavour:"
+                          : "Select Option:"}
+                    </span>
+                    <div className="quiz-variant-pills">
+                      {matchedCatalogProduct.variants.map((v) => (
+                        <button
+                          key={v}
+                          type="button"
+                          className={`quiz-variant-pill ${
+                            matchedVariant === v ? "active" : ""
+                          }`}
+                          onClick={() => setQuizSelectedVariant(v)}
+                        >
+                          {v}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div
                   style={{
                     display: "inline-block",
@@ -439,13 +614,35 @@ export default function HomePage() {
                     gap: "10px",
                   }}
                 >
-                  <a href="#bundles" className="btn btn-forest btn-sm">
-                    View Matched Bundle
-                  </a>
+                  <Link
+                    href={`/products/${matchedCatalogProduct.id}`}
+                    className="btn btn-forest btn-sm"
+                  >
+                    Shop This Ritual &rarr;
+                  </Link>
                   <button
+                    type="button"
+                    className="btn btn-terra btn-sm"
+                    onClick={() =>
+                      addItem({
+                        title: matchedCatalogProduct.name,
+                        variantTitle: matchedVariant,
+                        price: matchedPrice,
+                        quantity: 1,
+                        variantId: matchedVariantId,
+                        thumbnail: matchedThumb,
+                      })
+                    }
+                  >
+                    Add to Bag &mdash; ${matchedPrice}
+                  </button>
+                  <button
+                    type="button"
                     className="btn btn-ghost btn-sm"
                     onClick={() => {
                       setQuizStep(0);
+                      setQuizAnswers({ q4: [], q8: [] });
+                      setQuizSelectedVariant(null);
                       setQuizDone(false);
                     }}
                   >

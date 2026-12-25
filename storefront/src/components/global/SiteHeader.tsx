@@ -12,8 +12,9 @@ export function SiteHeader() {
   return (
     <>
       <div className="top-ribbon" id="topRibbon">
-        FREE US SHIPPING ON ORDERS $50+ &nbsp;&bull;&nbsp;{" "}
-        <span>SUBSCRIBE &amp; SAVE 20% + FREE 25ML WALNUT SCOOP</span>
+        Free US Shipping $50+ &nbsp;&middot;&nbsp;{" "}
+        <span>Subscribe &amp; Save 20%</span> &nbsp;&middot;&nbsp; Free Walnut
+        Scoop on Your First Order
       </div>
 
       <div className="header-shell">

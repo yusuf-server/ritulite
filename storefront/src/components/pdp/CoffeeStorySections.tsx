@@ -83,6 +83,9 @@ export function CoffeeStorySections({
   const rootRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const ugcCarouselRef = useRef<HTMLDivElement>(null);
+  const mobilePillsRef = useRef<HTMLDivElement>(null);
+  const mobilePillRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const whyResumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const draggingRef = useRef(false);
 
   const ingredients = story.whats_inside.ingredients;
@@ -94,6 +97,8 @@ export function CoffeeStorySections({
   const [activeBenefitId, setActiveBenefitId] = useState<string>(
     benefits[0]?.id || ""
   );
+  const [whyAutoPlay, setWhyAutoPlay] = useState(true);
+  const [whyTempPaused, setWhyTempPaused] = useState(false);
   const [sliderPct, setSliderPct] = useState(50);
   const [beanImgBroken, setBeanImgBroken] = useState(false);
 
@@ -134,6 +139,58 @@ export function CoffeeStorySections({
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  // Auto-cycle Why It Works benefits unless manually paused or hovering/touching
+  useEffect(() => {
+    if (!whyAutoPlay || whyTempPaused || benefits.length <= 1) return;
+
+    const timer = setInterval(() => {
+      setActiveBenefitId((prevId) => {
+        const idx = benefits.findIndex((b) => b.id === prevId);
+        const nextIdx = (idx + 1) % benefits.length;
+        return benefits[nextIdx].id;
+      });
+    }, 3800);
+
+    return () => clearInterval(timer);
+  }, [whyAutoPlay, whyTempPaused, benefits]);
+
+  // Smoothly keep active mobile pill centered inside horizontal strip without scrolling page
+  useEffect(() => {
+    const container = mobilePillsRef.current;
+    const activeEl = mobilePillRefs.current[activeBenefitId];
+    if (!container || !activeEl) return;
+
+    const targetLeft =
+      activeEl.offsetLeft -
+      container.clientWidth / 2 +
+      activeEl.offsetWidth / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth",
+    });
+  }, [activeBenefitId]);
+
+  useEffect(() => {
+    return () => {
+      if (whyResumeTimerRef.current) clearTimeout(whyResumeTimerRef.current);
+    };
+  }, []);
+
+  const pauseWhyTemporarily = (resumeAfterMs = 6000) => {
+    setWhyTempPaused(true);
+    if (whyResumeTimerRef.current) clearTimeout(whyResumeTimerRef.current);
+    if (resumeAfterMs > 0) {
+      whyResumeTimerRef.current = setTimeout(() => {
+        setWhyTempPaused(false);
+      }, resumeAfterMs);
+    }
+  };
+
+  const handleManualSelectBenefit = (id: string) => {
+    setActiveBenefitId(id);
+    pauseWhyTemporarily(6000);
+  };
 
   const updateSliderFromClientX = (clientX: number) => {
     const el = sliderRef.current;
@@ -357,7 +414,13 @@ export function CoffeeStorySections({
         )}
 
         <div className="coffee-container">
-          <div className="coffee-why-grid">
+          <div
+            className="coffee-why-grid"
+            onMouseEnter={() => pauseWhyTemporarily(0)}
+            onMouseLeave={() => {
+              if (whyAutoPlay) setWhyTempPaused(false);
+            }}
+          >
             <div className="coffee-why-content coffee-scroll-reveal">
               <div className="coffee-why-header">
                 <div className="coffee-kicker">{story.why_works.eyebrow}</div>
@@ -375,8 +438,8 @@ export function CoffeeStorySections({
                       key={b.id}
                       type="button"
                       className={`coffee-why-row ${isActive ? "active" : ""}`}
-                      onClick={() => setActiveBenefitId(b.id)}
-                      onMouseEnter={() => setActiveBenefitId(b.id)}
+                      onClick={() => handleManualSelectBenefit(b.id)}
+                      onMouseEnter={() => handleManualSelectBenefit(b.id)}
                     >
                       <span className="coffee-b-icon">
                         <OrbitBenefitIcon icon={b.icon} />
@@ -441,25 +504,68 @@ export function CoffeeStorySections({
             </div>
 
             {/* Mobile Option A: Single-row horizontal icon+title selector pills */}
-            <div className="coffee-why-mobile-pills" role="tablist" aria-label="Coffee benefits">
-              {benefits.map((b) => {
-                const isActive = activeBenefit?.id === b.id;
-                return (
-                  <button
-                    key={b.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`coffee-why-mpill ${isActive ? "active" : ""}`}
-                    onClick={() => setActiveBenefitId(b.id)}
-                  >
-                    <span className="coffee-why-mpill-icon">
-                      <OrbitBenefitIcon icon={b.icon} />
-                    </span>
-                    <span>{b.title}</span>
-                  </button>
-                );
-              })}
+            <div className="coffee-why-mobile-wrap">
+              <div
+                ref={mobilePillsRef}
+                className="coffee-why-mobile-pills"
+                role="tablist"
+                aria-label="Coffee benefits"
+                onTouchStart={() => pauseWhyTemporarily(6000)}
+              >
+                {benefits.map((b) => {
+                  const isActive = activeBenefit?.id === b.id;
+                  return (
+                    <button
+                      key={b.id}
+                      ref={(el) => {
+                        mobilePillRefs.current[b.id] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`coffee-why-mpill ${isActive ? "active" : ""}`}
+                      onClick={() => handleManualSelectBenefit(b.id)}
+                    >
+                      <span className="coffee-why-mpill-icon">
+                        <OrbitBenefitIcon icon={b.icon} />
+                      </span>
+                      <span className="coffee-why-mpill-text">{b.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="coffee-why-mobile-footer">
+                <button
+                  type="button"
+                  className="coffee-why-play-btn"
+                  onClick={() => {
+                    setWhyAutoPlay((prev) => !prev);
+                    setWhyTempPaused(false);
+                  }}
+                  aria-label={whyAutoPlay ? "Pause auto-cycle" : "Play auto-cycle"}
+                >
+                  {whyAutoPlay ? (
+                    <>
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <rect x="6" y="4" width="4" height="16" rx="1" />
+                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                      </svg>
+                      <span>Pause</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4" />
+                      </svg>
+                      <span>Auto</span>
+                    </>
+                  )}
+                </button>
+                <div className="coffee-why-mobile-hint" aria-hidden="true">
+                  <span>Swipe to explore</span>
+                  <span className="coffee-why-hint-arrow">&rarr;</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

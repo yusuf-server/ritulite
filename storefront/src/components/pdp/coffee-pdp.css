@@ -811,6 +811,10 @@
   line-height: 1.35;
 }
 
+.coffee-why-mobile-wrap {
+  display: none;
+}
+
 .coffee-why-mobile-pills {
   display: none;
 }
@@ -1092,12 +1096,20 @@
     display: none;
   }
 
-  .coffee-why-mobile-pills {
+  .coffee-why-mobile-wrap {
     order: 3;
     display: flex;
-    gap: 8px;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .coffee-why-mobile-pills {
+    display: flex;
+    gap: 7px;
     overflow-x: auto;
-    padding: 4px 2px 6px;
+    padding: 4px 2px 4px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -1110,28 +1122,36 @@
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 8px 14px;
+    gap: 5px;
+    min-height: 36px;
+    max-width: 146px;
+    padding: 6px 11px;
     border-radius: 999px;
     border: 1px solid var(--sand, #dad7cd);
     background: rgba(255, 255, 255, 0.85);
     color: var(--charcoal, #1e2822);
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
+  }
+
+  .coffee-why-mpill-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .coffee-why-mpill-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   .coffee-why-mpill-icon svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 
   .coffee-why-mpill.active {
@@ -1139,6 +1159,60 @@
     color: var(--coffee-on-accent);
     border-color: var(--coffee-accent-active);
     box-shadow: 0 6px 16px rgba(30, 40, 34, 0.14);
+  }
+
+  .coffee-why-mobile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+  }
+
+  .coffee-why-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--sand, #dad7cd);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--charcoal, #1e2822);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .coffee-why-play-btn:active {
+    background: var(--coffee-soft-bg);
+  }
+
+  .coffee-why-mobile-hint {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    padding-right: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted, #525d54);
+    opacity: 0.85;
+  }
+
+  .coffee-why-hint-arrow {
+    display: inline-block;
+    animation: coffeeHintNudge 1.6s ease-in-out infinite;
+  }
+
+  @keyframes coffeeHintNudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(3px);
+    }
   }
 
   .coffee-compare-slider {
