@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 
 export function SiteFooter() {
-  const { setIsCartOpen, setIsSpinOpen, applyPromo } = useCart();
+  const { setIsCartOpen, applyPromo } = useCart();
   const [footerEmail, setFooterEmail] = useState("");
   const [footerSubbed, setFooterSubbed] = useState(false);
 
@@ -158,6 +158,9 @@ export function SiteFooter() {
               <div className="footer-col-title">LEARN</div>
               <ul className="footer-col-list">
                 <li>
+                  <Link href="/about">About Us</Link>
+                </li>
+                <li>
                   <Link href="/#catalog">Reviews</Link>
                 </li>
                 <li>
@@ -176,6 +179,9 @@ export function SiteFooter() {
               <div className="footer-col-title">SUPPORT</div>
               <ul className="footer-col-list">
                 <li>
+                  <Link href="/contact">Contact Us</Link>
+                </li>
+                <li>
                   <a href="mailto:support@ritulite.com">support@ritulite.com</a>
                 </li>
                 <li>
@@ -190,29 +196,6 @@ export function SiteFooter() {
                 <li>
                   <button type="button" onClick={() => setIsCartOpen(true)}>
                     Account / Bag
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <div className="footer-col-title">INQUIRIES</div>
-              <ul className="footer-col-list">
-                <li>
-                  <Link href="/#bundles">Partners Zone</Link>
-                </li>
-                <li>
-                  <Link href="/#bundles">Affiliate Program</Link>
-                </li>
-                <li>
-                  <Link href="/#bundles">Wholesale</Link>
-                </li>
-                <li>
-                  <Link href="/#bundles">Store Locator</Link>
-                </li>
-                <li>
-                  <button type="button" onClick={() => setIsSpinOpen(true)}>
-                    Refer A Friend
                   </button>
                 </li>
               </ul>

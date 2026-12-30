@@ -1,13 +1,65 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 
+// Replace these image URLs with your own photos (e.g. https://cdn.ritulite.com/...)
+const ABOUT_MENU_ITEMS = [
+  {
+    href: "/about",
+    label: "About Us",
+    image: "/images/hero-ritulite.png",
+    alt: "The people and story behind Ritulite",
+  },
+  {
+    href: "/contact",
+    label: "Contact Us",
+    image: "/images/hero-ritulite.png",
+    alt: "Reach out to the Ritulite care team",
+  },
+];
+
 export function SiteHeader() {
   const { itemCount, setIsCartOpen, setIsSpinOpen } = useCart();
   const { isAuthenticated, user } = useAuth();
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openAboutMenu = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setAboutOpen(true);
+  };
+
+  const scheduleCloseAboutMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setAboutOpen(false);
+    }, 150);
+  };
+
+  const closeAboutImmediately = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setAboutOpen(false);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAboutOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   return (
     <>
@@ -29,6 +81,41 @@ export function SiteHeader() {
             <Link href="/#quiz">1-Min Quiz</Link>
             <Link href="/shop">Shop (37 SKUs)</Link>
             <Link href="/#bundles">Bundles</Link>
+            <div
+              className={`nav-mega-trigger${aboutOpen ? " is-open" : ""}`}
+              onMouseEnter={openAboutMenu}
+              onMouseLeave={scheduleCloseAboutMenu}
+              onFocus={openAboutMenu}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  scheduleCloseAboutMenu();
+                }
+              }}
+            >
+              <Link
+                href="/about"
+                className="nav-mega-link"
+                aria-expanded={aboutOpen}
+                aria-haspopup="true"
+                onClick={closeAboutImmediately}
+              >
+                <span>About</span>
+                <svg
+                  className="nav-mega-chevron"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </Link>
+            </div>
             <Link href="/#journal">Journal</Link>
           </nav>
 
@@ -99,6 +186,33 @@ export function SiteHeader() {
             </button>
           </div>
         </header>
+
+        <div
+          className={`about-mega-wrap${aboutOpen ? " is-open" : ""}`}
+          onMouseEnter={openAboutMenu}
+          onMouseLeave={scheduleCloseAboutMenu}
+          aria-hidden={!aboutOpen}
+        >
+          <div className="about-mega-panel" role="menu" aria-label="About menu">
+            <div className="about-mega-grid">
+              {ABOUT_MENU_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  role="menuitem"
+                  className="about-mega-card"
+                  tabIndex={aboutOpen ? 0 : -1}
+                  onClick={closeAboutImmediately}
+                >
+                  <div className="about-mega-img-wrap">
+                    <img src={item.image} alt={item.alt} />
+                  </div>
+                  <span className="about-mega-label">{item.label}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );
