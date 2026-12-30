@@ -17,14 +17,10 @@ export default function RefundPolicyPage() {
         title="Refund & Return Policy"
         subtitle="30-Day Empty-Bag Guarantee & Hassle-Free Returns"
       >
-        <div className="policy-summary-grid">
+        <div className="policy-summary-grid" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
           <div className="policy-summary-box">
             <strong>30 Days</strong>
             <span>Return or refund request window from delivery date</span>
-          </div>
-          <div className="policy-summary-box">
-            <strong>1st Order Covered</strong>
-            <span>Empty-Bag Guarantee applies even if opened</span>
           </div>
           <div className="policy-summary-box">
             <strong>5–10 Business Days</strong>
@@ -41,39 +37,7 @@ export default function RefundPolicyPage() {
         </div>
 
         <section>
-          <h2>1. Eligibility for Refunds &amp; Returns</h2>
-          <p>
-            You may request a refund, replacement, or return within{" "}
-            <strong>30 calendar days</strong> of the carrier delivery date under
-            the following conditions:
-          </p>
-          <ul>
-            <li>
-              <strong>30-Day Empty-Bag Guarantee (First-Time Orders):</strong>{" "}
-              If you are trying a Ritulite mushroom coffee or superfood pouch
-              for the first time and do not love it, you may request a full
-              refund of the product price within 30 days of delivery—even if the
-              pouch is opened or used. Limit 1 opened pouch per product SKU per
-              household.
-            </li>
-            <li>
-              <strong>Unopened &amp; Unused Items:</strong> Unopened pouches,
-              bundles, and unused accessories (scoops, tumblers, bowls, totes,
-              apparel) in their original condition and packaging may be returned
-              within 30 days for a full refund of the item price.
-            </li>
-            <li>
-              <strong>Damaged, Defective, or Incorrect Items:</strong> If your
-              order arrives damaged in transit, with a broken seal, or missing
-              an item, contact us within <strong>7 days of delivery</strong>{" "}
-              with clear photos of the package and item. We will ship a free
-              replacement or issue a full refund immediately.
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>2. Non-Refundable / Non-Returnable Items</h2>
+          <h2>1. Non-Refundable / Non-Returnable Items</h2>
           <ul>
             <li>
               Requests submitted more than <strong>30 days</strong> after
@@ -98,7 +62,7 @@ export default function RefundPolicyPage() {
         </section>
 
         <section>
-          <h2>3. Return Shipping Costs</h2>
+          <h2>2. Return Shipping Costs</h2>
           <div className="policy-table-wrap">
             <table className="policy-table">
               <thead>
@@ -116,13 +80,6 @@ export default function RefundPolicyPage() {
                   </td>
                 </tr>
                 <tr>
-                  <td>First-time 30-Day Empty-Bag Guarantee</td>
-                  <td>
-                    <strong>No return shipping required</strong> for single
-                    opened pouch (subject to verification)
-                  </td>
-                </tr>
-                <tr>
                   <td>Change of mind / unopened return within 30 days</td>
                   <td>
                     <strong>Customer</strong> is responsible for return shipping
@@ -135,7 +92,7 @@ export default function RefundPolicyPage() {
         </section>
 
         <section>
-          <h2>4. Step-by-Step Return &amp; Refund Process</h2>
+          <h2>3. Step-by-Step Return &amp; Refund Process</h2>
           <ol>
             <li>
               <strong>Submit a Request:</strong> Email{" "}
@@ -167,7 +124,7 @@ export default function RefundPolicyPage() {
         </section>
 
         <section>
-          <h2>5. Refund Processing Timeline</h2>
+          <h2>4. Refund Processing Timeline</h2>
           <p>
             Once approved, Ritulite initiates your refund immediately. Depending
             on your bank or card issuer, funds typically appear on your
@@ -180,7 +137,7 @@ export default function RefundPolicyPage() {
         </section>
 
         <section>
-          <h2>6. Order Cancellations &amp; Subscription Changes</h2>
+          <h2>5. Order Cancellations &amp; Subscription Changes</h2>
           <p>
             Orders begin processing quickly (typically within{" "}
             <strong>1–2 business days</strong>). If you need to cancel or edit
