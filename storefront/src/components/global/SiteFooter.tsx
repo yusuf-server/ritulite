@@ -182,7 +182,10 @@ export function SiteFooter() {
                   <Link href="/shop#faq">FAQ</Link>
                 </li>
                 <li>
-                  <a href="#topRibbon">Shipping &amp; Returns</a>
+                  <Link href="/shipping-policy">Shipping Policy</Link>
+                </li>
+                <li>
+                  <Link href="/refund-policy">Refund &amp; Returns</Link>
                 </li>
                 <li>
                   <button type="button" onClick={() => setIsCartOpen(true)}>
@@ -223,13 +226,17 @@ export function SiteFooter() {
               &copy;2026 Ritulite. All rights reserved.
             </div>
             <div className="footer-policy-links">
-              <a href="#privacy">Privacy Policy</a>
+              <Link href="/privacy-policy">Privacy Policy</Link>
               <span>|</span>
-              <a href="#terms">Terms &amp; Conditions</a>
+              <Link href="/terms">Terms &amp; Conditions</Link>
               <span>|</span>
-              <a href="#accessibility">Accessibility Statement</a>
+              <Link href="/refund-policy">Refund &amp; Return Policy</Link>
               <span>|</span>
-              <a href="#ccpa">Do Not Sell My Personal Information</a>
+              <Link href="/shipping-policy">Shipping Policy</Link>
+              <span>|</span>
+              <Link href="/privacy-policy#ccpa">
+                Do Not Sell My Personal Information
+              </Link>
             </div>
           </div>
 
