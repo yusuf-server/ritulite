@@ -27,8 +27,9 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2>1. Scope &amp; Who We Are</h2>
           <p>
-            This Privacy Policy describes how <strong>Ritulite</strong>{" "}
-            (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects,
+            This Privacy Policy describes how <strong>Ritulite LLC</strong>{" "}
+            (&ldquo;Ritulite,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
+            &ldquo;our&rdquo;) collects,
             uses, discloses, and safeguards your personal information when you
             visit <strong>https://ritulite.com</strong>, create an account,
             purchase mushroom coffee, freeze-dried fruit superfoods, or

@@ -206,7 +206,8 @@ export function SiteFooter() {
         <div className="footer-legal-row">
           <div>
             <div className="footer-copy">
-              &copy;2026 Ritulite. All rights reserved.
+              &copy;2026 Ritulite LLC. All rights reserved. &middot; 1500 N
+              Grant St Ste R, Denver, CO 80203, US
             </div>
             <div className="footer-policy-links">
               <Link href="/privacy-policy">Privacy Policy</Link>

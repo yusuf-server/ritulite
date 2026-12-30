@@ -29,7 +29,8 @@ export default function RefundPolicyPage() {
         </div>
 
         <div className="policy-callout">
-          <strong>Need a refund or replacement?</strong> Please email{" "}
+          <strong>Need a refund or replacement?</strong> For orders purchased
+          from <strong>Ritulite LLC</strong>, please email{" "}
           <a href="mailto:support@ritulite.com">support@ritulite.com</a> with
           your order number (e.g., <code>#RTL-1042</code>) before opening a
           dispute with your bank. Our team resolves eligible issues within{" "}
@@ -144,6 +145,27 @@ export default function RefundPolicyPage() {
             an order before it ships, email us immediately. Subscriptions can be
             paused, skipped, or canceled anytime in your{" "}
             <Link href="/account">Account Portal</Link> prior to renewal.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Company &amp; Return Address</h2>
+          <p>
+            <strong>Ritulite LLC</strong>
+            <br />
+            1500 N Grant St Ste R
+            <br />
+            Denver, CO 80203
+            <br />
+            United States
+          </p>
+          <p>
+            <em>
+              Please email{" "}
+              <a href="mailto:support@ritulite.com">support@ritulite.com</a> for
+              return authorization before sending any package back to this
+              address.
+            </em>
           </p>
         </section>
       </PolicyLayout>

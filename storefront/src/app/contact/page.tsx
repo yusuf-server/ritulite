@@ -45,7 +45,9 @@ export default function ContactPage() {
                 alt="Ritulite daily mushroom coffee and superfood rituals"
               />
               <div className="contact-media-scrim">
-                <span className="contact-media-kicker">Ritulite Care</span>
+                <span className="contact-media-kicker">
+                  Ritulite LLC &middot; Care
+                </span>
                 <h2 className="contact-media-title">
                   Real humans, ready to help with every cup.
                 </h2>
@@ -85,6 +87,23 @@ export default function ContactPage() {
                       <polyline points="12 6 12 12 16 14" />
                     </svg>
                     <span>Reply within 1 business day (Mon–Fri, 9 AM–6 PM ET)</span>
+                  </div>
+                  <div className="contact-info-row">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>1500 N Grant St Ste R, Denver, CO 80203, US</span>
                   </div>
                 </div>
                 <div className="contact-info-links">

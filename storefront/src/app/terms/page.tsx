@@ -19,7 +19,8 @@ export default function TermsPage() {
       >
         <div className="policy-callout">
           By accessing <strong>https://ritulite.com</strong> or placing an order
-          with Ritulite, you agree to these Terms of Service, our{" "}
+          with <strong>Ritulite LLC</strong> (&ldquo;Ritulite&rdquo;), you agree
+          to these Terms of Service, our{" "}
           <Link href="/privacy-policy">Privacy Policy</Link>,{" "}
           <Link href="/refund-policy">Refund &amp; Return Policy</Link>, and{" "}
           <Link href="/shipping-policy">Shipping Policy</Link>.
@@ -58,6 +59,11 @@ export default function TermsPage() {
 
         <section>
           <h2>3. Products, Pricing &amp; Order Acceptance</h2>
+          <p>
+            <strong>Ritulite LLC</strong> sells functional mushroom coffees,
+            freeze-dried fruit superfood powders, curated daily ritual bundles,
+            and caps &amp; water bottles.
+          </p>
           <ul>
             <li>
               All prices are listed in <strong>U.S. Dollars (USD)</strong>{" "}

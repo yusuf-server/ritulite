@@ -105,6 +105,7 @@ export default function AboutPage() {
               return to.
             </p>
             <div className="about-hero-tags" aria-label="Core principles">
+              <span>Operated by Ritulite LLC</span>
               <span>Clean Formulations</span>
               <span>Functional Blends</span>
               <span>Built for Real Life</span>

@@ -35,6 +35,12 @@ export default function ShippingPolicyPage() {
         <section>
           <h2>1. Global Shipping &amp; Delivery Times</h2>
           <p>
+            This Shipping Policy covers physical goods sold by{" "}
+            <strong>Ritulite LLC</strong> (&ldquo;Ritulite&rdquo;), including
+            functional mushroom coffees, freeze-dried fruit superfood powders,
+            curated ritual bundles, and caps &amp; water bottles.
+          </p>
+          <p>
             We ship worldwide! Once your order is placed on{" "}
             <strong>ritulite.com</strong>, our team processes, picks, and packs
             your items for international dispatch. To ensure the fastest
